@@ -1,3 +1,8 @@
+## Unreleased
+
+- (Fix) Auto NAT rules resolved `translated_network` from the `original_network` value
+- (Fix) Manual NAT rules ignored `original_source_port` and used `translated_source_port` as the original source port
+
 ## 0.2.0
 
 - (Enh) Add support for creating Sinkholes, Cipher Suite Lists, Distinguished Names, SLA Monitors, Key Chains, MAC Address Pools

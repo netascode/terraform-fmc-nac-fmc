@@ -288,7 +288,7 @@ locals {
             protocol                                    = try(auto_rule.protocol, null)
             source_interface_id                         = try(auto_rule.source_interface, null) != null ? local.resolved_security_zones_and_interface_groups[domain.name][auto_rule.source_interface].id : null
             translate_dns                               = try(auto_rule.translate_dns, local.defaults.fmc.domains.policies.ftd_nat_policies.auto_nat_rules.translate_dns, null)
-            translated_network_id                       = try(auto_rule.translated_network, null) != null ? local.resolved_network_objects_and_groups[domain.name][auto_rule.original_network].id : null
+            translated_network_id                       = try(auto_rule.translated_network, null) != null ? local.resolved_network_objects_and_groups[domain.name][auto_rule.translated_network].id : null
             translated_network_is_destination_interface = try(auto_rule.translated_network_is_destination_interface, null)
             translated_port                             = try(auto_rule.translated_port, null)
             pat_block_allocation                        = try(auto_rule.pat_block_allocation, local.defaults.fmc.domains.policies.ftd_nat_policies.auto_nat_rules.pat_block_allocation, null)
@@ -315,7 +315,7 @@ locals {
             original_destination_id           = try(manual_rule.original_destination, "") != "" ? local.resolved_network_objects_and_groups[domain.name][manual_rule.original_destination].id : null
             original_destination_port_id      = try(manual_rule.original_destination_port, "") != "" ? local.resolved_services_and_port_groups[domain.name][manual_rule.original_destination_port].id : null
             original_source_id                = try(manual_rule.original_source, "") != "" ? local.resolved_network_objects_and_groups[domain.name][manual_rule.original_source].id : null
-            original_source_port_id           = try(manual_rule.translated_source_port, "") != "" ? local.resolved_services_and_port_groups[domain.name][manual_rule.translated_source_port].id : null
+            original_source_port_id           = try(manual_rule.original_source_port, "") != "" ? local.resolved_services_and_port_groups[domain.name][manual_rule.original_source_port].id : null
             route_lookup                      = try(manual_rule.route_lookup, local.defaults.fmc.domains.policies.ftd_nat_policies.manual_nat_rules.route_lookup, null)
             source_interface_id               = try(manual_rule.source_interface, null) != null ? local.resolved_security_zones_and_interface_groups[domain.name][manual_rule.source_interface].id : null
             translate_dns                     = try(manual_rule.translate_dns, local.defaults.fmc.domains.policies.ftd_nat_policies.manual_nat_rules.translate_dns, null)
