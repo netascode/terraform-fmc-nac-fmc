@@ -1,0 +1,2856 @@
+---
+fmc: include("fmc", required=False)
+existing: include("existing", required=False)
+---
+fmc:
+  domains: list(include("domains"), required=False, primary_key='name', ref_scope='any')
+  name: str(required=False)
+  version: str(required=False)
+  system: include("system", required=False)
+  nac_configuration: include("nac_configuration", required=False)
+
+system:
+  smart_license: include("system_smart_license",required=False)
+  policy_assignment: include("system_policy_assignment",required=False)
+  deployment: include("system_deployment",required=False)
+
+system_smart_license:
+  registration_type: enum("REGISTER", "EVALUATION")
+  force: bool(required=False)
+  retain: bool(required=False)
+  token: str(required=False)
+
+system_policy_assignment:
+  after_destroy_access_control_policy: str(required=False, ref='access_control_policy')
+  after_destroy_health_policy: str(required=False, ref='health_policy')
+
+system_deployment:
+  ignore_warning: bool(required=False)
+  deployment_note: str(required=False)
+
+nac_configuration:
+  bulk: bool(required=False)
+  hosts_bulk: bool(required=False)
+  networks_bulk: bool(required=False)
+  ranges_bulk: bool(required=False)
+  fqdns_bulk: bool(required=False)
+  ports_bulk: bool(required=False)
+  icmpv4s_bulk: bool(required=False)
+  icmpv6s_bulk: bool(required=False)
+  port_groups_bulk: bool(required=False)
+  urls_bulk: bool(required=False)
+  url_groups_bulk: bool(required=False)
+  vlan_tags_bulk: bool(required=False)
+  vlan_tag_groups_bulk: bool(required=False)
+  sgts_bulk: bool(required=False)
+  tunnel_zones_bulk: bool(required=False)
+  security_zones_bulk: bool(required=False)
+  application_filters_bulk: bool(required=False)
+  time_ranges_bulk: bool(required=False)
+  ipv4_address_pools_bulk: bool(required=False)
+  ipv6_address_pools_bulk: bool(required=False)
+  interface_groups_bulk: bool(required=False)
+  resource_profiles_bulk: bool(required=False)
+  as_paths_bulk: bool(required=False)
+  ipv4_prefix_lists_bulk: bool(required=False)
+  ipv6_prefix_lists_bulk: bool(required=False)
+  standard_community_lists_bulk: bool(required=False)
+  expanded_community_lists_bulk: bool(required=False)
+  extended_community_lists_bulk: bool(required=False)
+  policy_lists_bulk: bool(required=False)
+  geolocations_bulk: bool(required=False)
+  ikev1_ipsec_proposals_bulk: bool(required=False)
+  ikev1_policies_bulk: bool(required=False)
+  ikev2_ipsec_proposals_bulk: bool(required=False)
+  ikev2_policies_bulk: bool(required=False)
+  bfd_templates_bulk: bool(required=False)
+  certificate_maps_bulk: bool(required=False)
+  dns_server_groups_bulk: bool(required=False)
+  sinkholes_bulk: bool(required=False)
+  cipher_suite_lists_bulk: bool(required=False)
+  distinguished_names_bulk: bool(required=False)
+  sla_monitors_bulk: bool(required=False)
+  key_chains_bulk: bool(required=False)
+  mac_address_pools_bulk: bool(required=False)
+
+domains:
+  name: str()
+  devices: include("domains_devices", required=False)
+  policies: include("domains_policies", required=False)
+  objects: include("domains_objects", required=False)
+  vpns: include("domains_vpns", required=False)
+  integrations: include("domains_integrations", required=False)
+
+domains_policies:
+  access_control_policies: list(include("domains_policies_access_control_policies"), required=False, primary_key='name', ref_name='access_control_policy')
+  ftd_nat_policies: list(include("domains_policies_ftd_nat_policies"), required=False, primary_key='name', ref_name='ftd_nat_policy')
+  intrusion_policies: list(include("domains_policies_intrusion_policies"), required=False, primary_key='name', ref_name='intrusion_policy')
+  file_policies: list(include("domains_policies_file_policies"), required=False, primary_key='name', ref_name='file_policy')
+  prefilter_policies: list(include("domains_policies_prefilter_policies"), required=False, primary_key='name', ref_name='prefilter_policy')
+  network_analysis_policies: list(include("domains_policies_network_analysis_policies"), required=False, primary_key='name')
+  health_policies: list(include("domains_policies_health_policies"), required=False, primary_key='name', ref_name='health_policy')
+
+domains_objects:
+  hosts: list(include("domains_objects_hosts"), required=False, primary_key='name', ref_name='network')
+  networks: list(include("domains_objects_networks"), required=False, primary_key='name', ref_name='network')
+  ranges: list(include("domains_objects_ranges"), required=False, primary_key='name', ref_name='network')
+  fqdns: list(include("domains_objects_fqdns"), required=False, primary_key='name', ref_name='network')
+  network_groups: list(include("domains_objects_network_groups"), required=False, primary_key='name', ref_name='network')
+  urls: list(include("domains_objects_urls"), required=False, primary_key='name', ref_name='url')
+  url_groups: list(include("domains_objects_url_groups"), required=False, primary_key='name', ref_name='url')
+  ports: list(include("domains_objects_ports"), required=False, primary_key='name', ref_name='service')
+  icmpv4s: list(include("domains_objects_icmpv4s"), required=False, primary_key='name', ref_name='service')
+  icmpv6s: list(include("domains_objects_icmpv6s"), required=False, primary_key='name', ref_name='service')
+  port_groups: list(include("domains_objects_port_groups"), required=False, primary_key='name', ref_name='service')
+  time_ranges: list(include("domains_objects_time_ranges"), required=False, primary_key='name', ref_name='time_range')
+  dynamic_objects: list(include("domains_objects_dynamic_objects"), required=False, primary_key='name', ref_name='dynamic_object')
+  vlan_tags: list(include("domains_objects_vlan_tags"), required=False, primary_key='name', ref_name='vlan_tag')
+  vlan_tag_groups: list(include("domains_objects_vlan_tag_groups"), required=False, primary_key='name', ref_name='vlan_tag')
+  sgts: list(include("domains_objects_sgts"), required=False, primary_key='name', ref_name='sgt')
+  security_zones: list(include("domains_objects_security_zones"), required=False, primary_key='name', ref_name='interface_object')
+  standard_access_lists: list(include("domains_objects_standard_access_lists"), required=False, primary_key='name', ref_name='access_list')
+  extended_access_lists: list(include("domains_objects_extended_access_lists"), required=False, primary_key='name', ref_name='access_list')
+  bfd_templates: list(include("domains_objects_bfd_templates"), required=False, primary_key='name', ref_name='bfd_template')
+  ipv4_address_pools: list(include("domains_objects_ipv4_address_pools"), required=False, primary_key='name', ref_name='ipv4_address_pool')
+  ipv6_address_pools: list(include("domains_objects_ipv6_address_pools"), required=False, primary_key='name', ref_name='ipv6_address_pool')
+  application_filters: list(include("domains_objects_application_filters"), required=False, primary_key='name', ref_name='application_filter')
+  tunnel_zones: list(include("domains_objects_tunnel_zones"), required=False, primary_key='name', ref_name='tunnel_zone')
+  interface_groups: list(include("domains_objects_interface_groups"), required=False, primary_key='name', ref_name='interface_object')
+  resource_profiles: list(include("domains_objects_resource_profiles"), required=False, primary_key='name', ref_name='resource_profile')
+  as_paths: list(include("domains_objects_as_paths"), required=False, primary_key='name', ref_name='as_path')
+  ipv4_prefix_lists: list(include("domains_objects_ipv4_prefix_lists"), required=False, primary_key='name', ref_name='ipv4_prefix_list')
+  ipv6_prefix_lists: list(include("domains_objects_ipv6_prefix_lists"), required=False, primary_key='name', ref_name='ipv6_prefix_list')
+  standard_community_lists: list(include("domains_objects_standard_community_lists"), required=False, primary_key='name', ref_name='community_list')
+  expanded_community_lists: list(include("domains_objects_expanded_community_lists"), required=False, primary_key='name', ref_name='community_list')
+  extended_community_lists: list(include("domains_objects_extended_community_lists"), required=False, primary_key='name', ref_name='community_list')
+  policy_lists: list(include("domains_objects_policy_lists"), required=False, primary_key='name', ref_name='policy_list')
+  route_maps: list(include("domains_objects_route_maps"), required=False, primary_key='name', ref_name='route_map')
+  geolocations: list(include("domains_objects_geolocations"), required=False, primary_key='name', ref_name='geolocation')
+  service_accesses: list(include("domains_objects_service_accesses"), required=False, primary_key='name', ref_name='service_access')
+  ikev1_ipsec_proposals: list(include("domains_objects_ikev1_ipsec_proposals"), required=False, primary_key='name', ref_name='ikev1_ipsec_proposal')
+  ikev1_policies: list(include("domains_objects_ikev1_policies"), required=False, primary_key='name', ref_name='ikev1_policy')
+  ikev2_ipsec_proposals: list(include("domains_objects_ikev2_ipsec_proposals"), required=False, primary_key='name', ref_name='ikev2_ipsec_proposal')
+  ikev2_policies: list(include("domains_objects_ikev2_policies"), required=False, primary_key='name', ref_name='ikev2_policy')
+  trusted_certificate_authorities: list(include("domains_objects_trusted_certificate_authorities"), required=False, primary_key='name', ref_name='trusted_certificate_authority')
+  internal_certificate_authorities: list(include("domains_objects_internal_certificate_authorities"), required=False, primary_key='name')
+  internal_certificates: list(include("domains_objects_internal_certificates"), required=False, primary_key='name')
+  external_certificates: list(include("domains_objects_external_certificates"), required=False, primary_key='name')
+  certificate_enrollments: list(include("domains_objects_certificate_enrollments"), required=False, primary_key='name', ref_name='certificate_enrollment')
+  certificate_maps: list(include("domains_objects_certificate_maps"), required=False, primary_key='name', ref_name='certificate_map')
+  dns_server_groups: list(include("domains_objects_dns_server_groups"), required=False, primary_key='name')
+  sinkholes: list(include("domains_objects_sinkholes"), required=False, primary_key='name')
+  radius_server_groups: list(include("domains_objects_radius_server_groups"), required=False, primary_key='name', ref_name='radius_server_group')
+  single_sign_on_servers: list(include("domains_objects_single_sign_on_servers"), required=False, primary_key='name', ref_name='single_sign_on_server')
+  secure_client_images: list(include("domains_objects_secure_client_images"), required=False, primary_key='name', ref_name='secure_client_image')
+  secure_client_profiles: list(include("domains_objects_secure_client_profiles"), required=False, primary_key='name', ref_name='secure_client_profile')
+  secure_client_posture_packages: list(include("domains_objects_secure_client_posture_packages"), required=False, primary_key='name')
+  secure_client_external_browser_packages: list(include("domains_objects_secure_client_external_browser_packages"), required=False, primary_key='name')
+  secure_client_customizations: list(include("domains_objects_secure_client_customizations"), required=False, primary_key='name', ref_name='secure_client_customization')
+  secure_client_custom_attributes: list(include("domains_objects_secure_client_custom_attributes"), required=False, primary_key='name', ref_name='secure_client_custom_attribute')
+  group_policies: list(include("domains_objects_group_policies"), required=False, primary_key='name', ref_name='group_policy')
+  cipher_suite_lists: list(include("domains_objects_cipher_suite_lists"), required=False, primary_key='name')
+  distinguished_names: list(include("domains_objects_distinguished_names"), required=False, primary_key='name')
+  sla_monitors: list(include("domains_objects_sla_monitors"), required=False, primary_key='name')
+  key_chains: list(include("domains_objects_key_chains"), required=False, primary_key='name', ref_name='key_chain')
+  mac_address_pools: list(include("domains_objects_mac_address_pools"), required=False, primary_key='name')
+
+domains_devices:
+  clusters: list(include("domains_devices_clusters"), required=False, primary_key='name')
+  devices: list(include("domains_devices_devices"), required=False, primary_key='name', ref_name='device')
+  ha_pairs: list(include("domains_devices_ha_pairs"), required=False, primary_key='name')
+  chassis: list(include("domains_devices_chassis"), required=False, primary_key='name')
+  ftd_platform_settings: list(include("domains_devices_ftd_platform_settings"), required=False, primary_key='name', ref_name='ftd_platform_settings')
+
+domains_devices_clusters:
+  name: regex('^[a-zA-Z0-9_.+ -]{1,64}$')
+  cluster_key: str()
+  control_node_device: str(ref='device')
+  control_node_interface_name: str()
+  control_node_priority: int(min=1, max=255)
+  control_node_ccl_ipv4_address: ip()
+  control_node_ccl_prefix: ip()
+  control_node_vni_prefix: ip(required=False)
+  data_nodes: list(include("domains_devices_clusters_data_nodes"), required=False)
+
+domains_devices_clusters_data_nodes:
+  device: regex('^[a-zA-Z0-9_.+ -]{1,64}$', ref='device')
+  ccl_ipv4_address: ip()
+  priority: int(min=1, max=255)
+
+domains_devices_devices:
+  name: regex('^[a-zA-Z0-9_.+ -]{1,64}$')
+  host: str(required=False)
+  registration_key: str(required=False)
+  deploy_on_destroy: bool(required=False)
+  access_control_policy: str(required=False, ref='access_control_policy')
+  nat_policy: str(required=False, ref='ftd_nat_policy')
+  health_policy: str(required=False, ref='health_policy')
+  platform_settings: str(required=False, ref='ftd_platform_settings')
+  remote_access_vpn: str(required=False, ref='remote_access_vpn')
+  licenses: list(enum("ESSENTIALS", "IPS", "URL", "MALWARE_DEFENSE", "CARRIER", "SECURE_CLIENT_PREMIER", "SECURE_CLIENT_PREMIER_ADVANTAGE", "SECURE_CLIENT_VPNOnly", "BASE", "THREAT", "PROTECT", "CONTROL", "URLFilter", "MALWARE", "VPN", "SSL"), required=False)
+  nat_id: str(required=False)
+  performance_tier: enum("FTDv", "FTDv5", "FTDv10", "FTDv20", "FTDv30", "FTDv50", "FTDv100", "Legacy", required=False)
+  prohibit_packet_transfer: bool(required=False)
+  snort_engine: enum("SNORT2", "SNORT3", required=False)
+  deploy: bool(required=False)
+  object_group_search: bool(required=False)
+  vrfs: list(include("domains_devices_devices_vrfs"), required=False, primary_key='name')
+  bgp_general_settings: include("domains_devices_devices_bgp_general_settings", required=False)
+
+domains_devices_ha_pairs:
+  name: str()
+  primary_device: str(ref='device')
+  secondary_device: str(ref='device')
+  ha_link_logical_name: str()
+  ha_link_interface_name: str()
+  ha_link_primary_ip: ip()
+  ha_link_secondary_ip: ip()
+  ha_link_netmask: ip()
+  state_link_use_same_as_ha: bool()
+  action: enum("SWITCH", required=False)
+  encryption_enabled: bool(required=False)
+  encryption_key: str(required=False)
+  encryption_key_generation_scheme: enum("AUTO", "CUSTOM", required=False)
+  failed_interfaces_limit: int(min=1, max=211, required=False)
+  failed_interfaces_percent: int(min=1, max=100, required=False)
+  ha_link_use_ipv6: bool(required=False)
+  interface_hold_time: int(min=25, max=75, required=False)
+  interface_poll_time: int(min=1, max=999, required=False)
+  interface_poll_time_unit: enum("SEC", "MSEC", required=False)
+  peer_hold_time: int(min=3, max=999, required=False)
+  peer_hold_time_unit: enum("SEC", "MSEC", required=False)
+  peer_poll_time: int(min=1, max=999, required=False)
+  peer_poll_time_unit: enum("SEC", "MSEC", required=False)
+  state_link_interface_name: str(required=False)
+  state_link_logical_name: str(required=False)
+  state_link_netmask: str(required=False)
+  state_link_primary_ip: ip(required=False)
+  state_link_secondary_ip: ip(required=False)
+  state_link_use_ipv6: bool(required=False)
+
+domains_devices_chassis:
+  name: regex('^[a-zA-Z0-9_.+ -]{1,64}$')
+  host: str(required=False)
+  registration_key: str(required=False)
+  nat_policy: str(required=False)
+  deploy: bool(required=False)
+  deploy_on_destroy: bool(required=False)
+  physical_interfaces: list(include("domains_devices_chassis_physical_interfaces"), required=False, primary_key='name')
+  sub_interfaces: list(include("domains_devices_chassis_sub_interfaces"), required=False, primary_key='name')
+  etherchannel_interfaces: list(include("domains_devices_chassis_etherchannel_interfaces"), required=False, primary_key='name')
+  logical_devices: list(include("domains_devices_chassis_logical_devices"), required=False, primary_key='name', ref_name='device')
+
+domains_devices_chassis_physical_interfaces:
+  name: str()
+  speed: enum("AUTO", "TEN_MBPS", "HUNDRED_MBPS", "ONE_GBPS", "TEN_GBPS", "TWENTY_FIVE_GBPS", "FORTY_GBPS", "HUNDRED_GBPS", "TWO_HUNDRED_GBPS", "FOUR_HUNDRED_GBPS", "DETECT_SFP")
+  port_type: enum("DATA", "DATA_SHARING")
+  admin_state: enum('ENABLED', "DISABLED", required=False)
+  auto_negotiation: bool(required=False)
+  duplex: enum("AUTO", "FULL", "HALF", required=False)
+  fec_mode: enum("AUTO", "CL108RS", "CL74FC", "CL91RS", "DISABLE", required=False)
+
+domains_devices_chassis_sub_interfaces:
+  name: str()
+  port_type: enum("DATA", "DATA_SHARING")
+  vlan: int(min=1, max=4094)
+
+domains_devices_chassis_etherchannel_interfaces:
+  name: str()
+  port_type: enum("DATA", "DATA_SHARING")
+  speed: enum("AUTO", "TEN_MBPS", "HUNDRED_MBPS", "ONE_GBPS", "TEN_GBPS", "TWENTY_FIVE_GBPS", "FORTY_GBPS", "HUNDRED_GBPS", "TWO_HUNDRED_GBPS", "FOUR_HUNDRED_GBPS", "DETECT_SFP")
+  admin_state: enum('ENABLED', "DISABLED", required=False)
+  auto_negotiation: bool(required=False)
+  duplex: enum("AUTO", "FULL", "HALF", required=False)
+  lacp_mode: enum("ACTIVE", "PASSIVE", "ON", required=False)
+  lacp_rate: enum("DEFAULT", "FAST", "NORMAL", required=False)
+  selected_interfaces: list(str(), required=False)
+
+domains_devices_chassis_logical_devices:
+  name: regex('^[a-zA-Z0-9-]{1,64}$')
+  ftd_version: str()
+  ipv4_address: ip(required=False)
+  ipv4_netmask: ip(required=False)
+  ipv4_gateway: ip(required=False)
+  ipv6_address: str(required=False)
+  ipv6_prefix: str(required=False)
+  ipv6_gateway: str(required=False)
+  search_domain: str(required=False)
+  fqdn: str(required=False)
+  firewall_mode: enum("ROUTED", "TRANSPARENT")
+  dns_servers: list(ip(), required=False)
+  device_password: str()
+  admin_state: enum('ENABLED', "DISABLED", required=False)
+  permit_expert_mode: bool(required=False)
+  resource_profile: str(ref='resource_profile')
+  assigned_interfaces: list(str())
+  access_control_policy: str(ref='access_control_policy')
+  platform_settings: str(required=False, ref='ftd_platform_settings')
+  licenses: list(enum("MALWARE", "URLFilter", "CARRIER", "PROTECT", "THREAT"))
+
+domains_devices_devices_vrfs:
+  name: regex('^[a-zA-Z0-9_.+ -]{1,64}$')
+  description: str(max=255, required=False)
+  bgp: include("domains_devices_devices_vrfs_bgp", required=False)
+  eigrp: include("domains_devices_devices_vrfs_eigrp", required=False)
+  ospfs: list(include("domains_devices_devices_vrfs_ospfs"), max=2, required=False)
+  ospf_interfaces: list(include("domains_devices_devices_vrfs_ospf_interfaces"), required=False)
+  physical_interfaces: list(include("domains_devices_devices_vrfs_physical_interfaces"), required=False, primary_key='name')
+  etherchannel_interfaces: list(include("domains_devices_devices_vrfs_etherchannel_interfaces"), required=False, primary_key='name')
+  sub_interfaces: list(include("domains_devices_devices_vrfs_sub_interfaces"), required=False, primary_key='name')
+  loopback_interfaces: list(include("domains_devices_devices_vrfs_loopback_interfaces"), required=False)
+  virtual_tunnel_interfaces: list(include("domains_devices_devices_vrfs_virtual_tunnel_interfaces"), required=False)
+  ipv4_static_routes: list(include("domains_devices_devices_vrfs_ipv4_static_routes"), required=False, primary_key='name')
+  ipv6_static_routes: list(include("domains_devices_devices_vrfs_ipv6_static_routes"), required=False, primary_key='name')
+  bfds: list(include("domains_devices_devices_vrfs_bfds"), required=False)
+
+domains_devices_devices_vrfs_bgp:
+  ipv4_aggregate_addresses: list(include("domains_devices_devices_vrfs_bgp_ipv4_aggregate_addresses"), required=False)
+  ipv4_auto_summary: bool(required=False)
+  ipv4_redistribute_ibgp_into_igp: bool(required=False)
+  ipv4_suppress_inactive_routes: bool(required=False)
+  ipv4_default_information_orginate: bool(required=False)
+  ipv4_external_distance: int(min=1, max=255, required=False)
+  ipv4_filterings: list(include("domains_devices_devices_vrfs_bgp_ipv4_filterings"), required=False)
+  ipv4_number_of_ebgp_paths: int(min=1, max=8, required=False)
+  ipv4_number_of_ibgp_paths: int(min=1, max=8, required=False)
+  ipv4_internal_distance: int(min=1, max=255, required=False)
+  ipv4_learned_route_map: str(required=False, ref='route_map')
+  ipv4_local_distance: int(min=1, max=255, required=False)
+  ipv4_neighbors: list(include("domains_devices_devices_vrfs_bgp_ipv4_neighbors"), required=False)
+  ipv4_networks: list(include("domains_devices_devices_vrfs_bgp_ipv4_networks"), required=False)
+  ipv4_redistributions: list(include("domains_devices_devices_vrfs_bgp_ipv4_redistributions"), required=False)
+  ipv4_route_injections: list(include("domains_devices_devices_vrfs_bgp_ipv4_route_injections"), required=False)
+  ipv4_synchronization: bool(required=False)
+
+domains_devices_devices_vrfs_bgp_ipv4_aggregate_addresses:
+  advertise_map: str(required=False, ref='route_map')
+  attribute_map: str(required=False, ref='route_map')
+  filter: bool(required=False)
+  generate_as: bool(required=False)
+  network: str(required=False, ref='network')
+  suppress_map: str(required=False, ref='route_map')
+
+domains_devices_devices_vrfs_bgp_ipv4_filterings:
+  access_list: str(ref='access_list')
+  direction: enum("incomingroutefilter", "outgoingroutefilter")
+  process_id: str(required=False)
+  protocol: enum("CONNECTED", "BGP", "OSPF", "RIP", "STATIC", required=False)
+
+domains_devices_devices_vrfs_bgp_ipv4_neighbors:
+  enable_address: bool(required=False)
+  address: ip(required=False)
+  authentication_password: str(required=False)
+  bfd_fallover: enum("SINGLE_HOP", "MULTI_HOP", "AUTO_DETECT_HOP", "NONE", required=False)
+  customized_accept_both_as: bool(required=False)
+  customized_local_as_number: str(required=False)
+  customized_no_prepend: bool(required=False)
+  customized_replace_as: bool(required=False)
+  description: str(required=False)
+  disable_connection_verification: bool(required=False)
+  filter_access_lists: list(include("domains_devices_devices_vrfs_bgp_ipv4_neighbors_filter_access_lists"), required=False)
+  filter_as_paths: list(include("domains_devices_devices_vrfs_bgp_ipv4_neighbors_filter_as_paths"), required=False)
+  filter_maximum_prefixes: int(min=1, max=2147483647, required=False)
+  filter_prefix_lists: list(include("domains_devices_devices_vrfs_bgp_ipv4_neighbors_filter_prefix_lists"), required=False)
+  filter_restart_interval: int(min=1, max=65535, required=False)
+  filter_route_maps: list(include("domains_devices_devices_vrfs_bgp_ipv4_neighbors_filter_route_maps"), required=False)
+  filter_threshold_value: int(min=1, max=100, required=False)
+  filter_warning_only: bool(required=False)
+  routes_generate_default_route_map: str(required=False, ref='route_map')
+  hold_time: int(min=3, max=65535, required=False)
+  keepalive_interval: int(min=0, max=65535, required=False)
+  max_hop_count: int(min=1, max=255, required=False)
+  minimum_hold_time: int(min=3, max=65535, required=False)
+  next_hop_self: bool(required=False)
+  remote_as: str(required=False)
+  routes_advertise_maps: list(include("domains_devices_devices_vrfs_bgp_ipv4_neighbors_routes_advertise_maps"), required=False)
+  routes_advertisement_interval: int(min=0, max=600, required=False)
+  routes_remove_private_as: bool(required=False)
+  send_community_attribute: bool(required=False)
+  shutdown_administratively: bool(required=False)
+  tcp_path_mtu_discovery: bool(required=False)
+  tcp_transport_mode: bool(required=False)
+  version: enum(0, 4, required=False)
+  weight: int(min=0, max=65535, required=False)
+  update_source_interface: str(required=False)
+
+domains_devices_devices_vrfs_bgp_ipv4_neighbors_filter_access_lists:
+  access_list: str(ref='access_list')
+  update_direction: enum("IN", "OUT")
+
+domains_devices_devices_vrfs_bgp_ipv4_neighbors_filter_as_paths:
+  as_path: int(ref='as_path')
+  update_direction: enum("IN", "OUT")
+
+domains_devices_devices_vrfs_bgp_ipv4_neighbors_filter_prefix_lists:
+  prefix_list: str(ref='ipv4_prefix_list')
+  update_direction: enum("IN", "OUT")
+
+domains_devices_devices_vrfs_bgp_ipv4_neighbors_filter_route_maps:
+  route_map: str(ref='route_map')
+  update_direction: enum("IN", "OUT")
+
+domains_devices_devices_vrfs_bgp_ipv4_neighbors_routes_advertise_maps:
+  advertise_map: str(ref='route_map')
+  exist_nonexist_map: str(ref='route_map')
+  use_exist_map: bool()
+
+domains_devices_devices_vrfs_bgp_ipv4_networks:
+  network: str(required=False, ref='network')
+  route_map: str(required=False, ref='route_map')
+
+domains_devices_devices_vrfs_bgp_ipv4_redistributions:
+  match_external1: bool(required=False)
+  match_external2: bool(required=False)
+  match_internal: bool(required=False)
+  match_nssa_external1: bool(required=False)
+  match_nssa_external2: bool(required=False)
+  metric: int(min=0, max=4294967295, required=False)
+  process_id: str(required=False)
+  route_map: str(required=False, ref='route_map')
+  source_protocol: enum("RedistributeConnected", "RedistributeStatic", "RedistributeOSPF", "RedistributeEIGRP")
+
+domains_devices_devices_vrfs_bgp_ipv4_route_injections:
+  exist_route_map: str(required=False, ref='route_map')
+  inject_route_map: str(required=False, ref='route_map')
+  inherit_attributes: bool(required=False)
+
+domains_devices_devices_vrfs_ospfs:
+  process_id: int(min=1, max=65535)
+  router_id: ip(required=False)
+  rfc_1583_compatible: bool(required=False)
+  log_adjacency_changes: enum("DEFAULT", "DETAILED", required=False)
+  ignore_lsa_mospf: bool(required=False)
+  administrative_distance_inter_area: int(min=1, max=254, required=False)
+  administrative_distance_intra_area: int(min=1, max=254, required=False)
+  administrative_distance_external: int(min=1, max=254, required=False)
+  timer_lsa_group: int(min=10, max=1800, required=False)
+  default_route_always_advertise: bool(required=False)
+  default_route_metric: int(min=0, max=16777214, required=False)
+  default_route_metric_type: enum("TYPE_1", "TYPE_2", required=False)
+  default_route_route_map: str(required=False, ref='route_map')
+  non_stop_forwarding: bool(required=False)
+  non_stop_forwarding_mechanism: enum("CISCO", "IETF", "NONE", required=False)
+  non_stop_forwarding_helper_mode: bool(required=False)
+  non_stop_forwarding_capability: bool(required=False)
+  non_stop_forwarding_strict_mode: bool(required=False)
+  non_stop_forwarding_restart_interval: int(min=1, max=1800, required=False)
+  areas: list(include("domains_devices_devices_vrfs_ospfs_areas"), required=False)
+  redistributions: list(include("domains_devices_devices_vrfs_ospfs_redistributions"), required=False)
+  filter_rules: list(include("domains_devices_devices_vrfs_ospfs_filter_rules"), required=False)
+  summary_addresses: list(include("domains_devices_devices_vrfs_ospfs_summary_addresses"), required=False)
+  neighbors: list(include("domains_devices_devices_vrfs_ospfs_neighbors"), required=False)
+
+domains_devices_devices_vrfs_ospfs_areas:
+  id: any(ip(), int())
+  type: enum("normal", "stub", "nssa")
+  networks: list(str(ref='network'))
+  no_summary: bool(required=False)
+  no_redistribution: bool(required=False)
+  default_route_metric: int(min=0, max=16777214, required=False)
+  default_route_metric_type: enum("TYPE_1", "TYPE_2", required=False)
+  authentication: enum("PASSWORD", "MESSAGE_DIGEST", required=False)
+  default_cost: int(min=0, max=65535, required=False)
+  ranges: list(include("domains_devices_devices_vrfs_ospfs_areas_ranges"), required=False)
+  virtual_links: list(include("domains_devices_devices_vrfs_ospfs_areas_virtual_links"), required=False)
+  inter_area_filters: list(include("domains_devices_devices_vrfs_ospfs_areas_inter_area_filters"), required=False)
+
+domains_devices_devices_vrfs_ospfs_areas_ranges:
+  network: str(ref='network')
+  advertise: bool(required=False)
+
+domains_devices_devices_vrfs_ospfs_areas_virtual_links:
+  peer_router_host: str(ref='network')
+  hello_interval: int(min=1, max=8192, required=False)
+  transmit_delay: int(min=1, max=8192, required=False)
+  retransmit_interval: int(min=1, max=8192, required=False)
+  dead_interval: int(min=1, max=8192, required=False)
+  authentication_password: str(max=8, required=False)
+  authentication_md5s: list(include("domains_devices_devices_vrfs_ospfs_areas_virtual_links_authentication_md5s"), required=False)
+  authentication_area_password: str(max=8, required=False)
+  authentication_area_md5s: list(include("domains_devices_devices_vrfs_ospfs_areas_virtual_links_authentication_area_md5s"), required=False)
+  authentication_key_chain: str(required=False, ref='key_chain')
+
+domains_devices_devices_vrfs_ospfs_areas_virtual_links_authentication_md5s:
+  id: int()
+  key: str()
+
+domains_devices_devices_vrfs_ospfs_areas_virtual_links_authentication_area_md5s:
+  id: int()
+  key: str()
+
+domains_devices_devices_vrfs_ospfs_areas_inter_area_filters:
+  prefix_list: str(ref='ipv4_prefix_list')
+  filter_direction: enum("IN", "OUT")
+
+domains_devices_devices_vrfs_ospfs_redistributions:
+  source_protocol: enum("RedistributeConnected", "RedistributeStatic", "RedistributeOSPF", "RedistributeBGP", "RedistributeRIP", "RedistributeEIGRP")
+  as_number: int(required=False)
+  process_id: int(min=1, max=65535, required=False)
+  match_external1: bool(required=False)
+  match_external2: bool(required=False)
+  match_internal: bool(required=False)
+  match_nssa_external1: bool(required=False)
+  match_nssa_external2: bool(required=False)
+  subnets: bool(required=False)
+  metric: int(min=0, max=16777214, required=False)
+  metric_type: enum("TYPE_1", "TYPE_2", required=False)
+  tag: int(min=0, max=4294967295, required=False)
+  route_map: str(required=False, ref='route_map')
+
+domains_devices_devices_vrfs_ospfs_filter_rules:
+  access_list: str(ref='access_list')
+  traffic_direction: enum("incomingroutefilter", "outgoingroutefilter")
+  routing_process: enum("CONNECTED", "STATIC", "RIP", "OSPF", "EIGRP", "BGP", "NONE", required=False)
+  routing_process_id: int(min=1, max=65535, required=False)
+  interface_logical_name: str(required=False)
+
+domains_devices_devices_vrfs_ospfs_summary_addresses:
+  networks: list(str(ref='network'))
+  tag: int(min=0, max=4294967295, required=False)
+  advertise: bool(required=False)
+
+domains_devices_devices_vrfs_ospfs_neighbors:
+  interface_logical_name: str()
+  neighbor_host: str(ref='network')
+
+domains_devices_devices_vrfs_ospf_interfaces:
+  interface_logical_name: str()
+  default_cost: int(min=1, max=65535, required=False)
+  priority: int(min=0, max=255, required=False)
+  mtu_missmatch_ignore: bool(required=False)
+  hello_interval: int(min=1, max=8192, required=False)
+  hello_multiplier: int(min=3, max=20, required=False)
+  transmit_delay: int(min=1, max=65535, required=False)
+  retransmit_interval: int(min=1, max=65535, required=False)
+  dead_interval: int(min=1, max=65535, required=False)
+  point_to_point: bool(required=False)
+  bfd: bool(required=False)
+  authentication_password: str(max=8, required=False)
+  authentication_md5s: list(include("domains_devices_devices_vrfs_ospf_interfaces_authentication_md5s"), required=False)
+  authentication_area_password: str(max=8, required=False)
+  authentication_area_md5s: list(include("domains_devices_devices_vrfs_ospf_interfaces_authentication_area_md5s"), required=False)
+  authentication_key_chain: str(required=False, ref='key_chain')
+
+domains_devices_devices_vrfs_ospf_interfaces_authentication_md5s:
+  id: int()
+  key: str()
+
+domains_devices_devices_vrfs_ospf_interfaces_authentication_area_md5s:
+  id: int()
+  key: str()
+
+domains_devices_devices_vrfs_eigrp:
+  as_number: int(min=1, max=65535)
+  networks: list(str(ref='network'))
+  auto_summary: bool(required=False)
+  passive_interfaces_all: bool(required=False)
+  passive_interfaces: list(str(), required=False)
+  router_id: ip(version=4, required=False)
+  default_information_in_standard_access_list: str(required=False, ref='access_list')
+  default_information_out_standard_access_list: str(required=False, ref='access_list')
+  administrative_distance_internal: int(min=1, max=255, required=False)
+  administrative_distance_external: int(min=1, max=255, required=False)
+  log_neighbor_changes: bool(required=False)
+  log_neighbor_warnings: bool(required=False)
+  log_neighbor_warnings_interval: int(min=1, max=65535, required=False)
+  stub_receive_only: bool(required=False)
+  stub_advertise_connected: bool(required=False)
+  stub_advertise_redistributed: bool(required=False)
+  stub_advertise_static: bool(required=False)
+  stub_advertise_summary: bool(required=False)
+  default_metric_bandwidth: int(min=1, max=4294967295, required=False)
+  default_metric_delay_time: int(min=0, max=4294967295, required=False)
+  default_metric_reliability: int(min=0, max=255, required=False)
+  default_metric_loading: int(min=1, max=255, required=False)
+  default_metric_mtu: int(min=1, max=65535, required=False)
+  cluster_ipv4_pool: str(required=False, ref='ipv4_address_pool')
+  neighbors: list(include("domains_devices_devices_vrfs_eigrp_neighbors"), required=False)
+  filter_rules: list(include("domains_devices_devices_vrfs_eigrp_filter_rules"), required=False)
+  redistributions: list(include("domains_devices_devices_vrfs_eigrp_redistributions"), required=False)
+  summary_addresses: list(include("domains_devices_devices_vrfs_eigrp_summary_addresses"), required=False)
+  interfaces: list(include("domains_devices_devices_vrfs_eigrp_interfaces"), required=False)
+
+domains_devices_devices_vrfs_eigrp_neighbors:
+  interface_logical_name: str()
+  neighbor_host: str(ref='network')
+
+domains_devices_devices_vrfs_eigrp_filter_rules:
+  filter_direction: enum("INBOUND", "OUTBOUND")
+  standard_access_list: str(ref='access_list')
+  interface_logical_name: str(required=False)
+  routing_process: enum("CONNECTED", "BGP", "OSPF", "RIP", "STATIC", required=False)
+  routing_process_id: str(required=False)
+
+domains_devices_devices_vrfs_eigrp_redistributions:
+  source_protocol: enum("CONNECTED", "BGP", "OSPF", "RIP", "STATIC")
+  process_id: str(required=False)
+  route_map: str(required=False, ref='route_map')
+  match_internal: bool(required=False)
+  match_external1: bool(required=False)
+  match_external2: bool(required=False)
+  match_nssa_external1: bool(required=False)
+  match_nssa_external2: bool(required=False)
+  metric_bandwidth: int(min=1, max=4294967295, required=False)
+  metric_delay: int(min=0, max=4294967295, required=False)
+  metric_reliability: int(min=0, max=255, required=False)
+  metric_loading: int(min=1, max=255, required=False)
+  metric_mtu: int(min=1, max=65535, required=False)
+
+domains_devices_devices_vrfs_eigrp_summary_addresses:
+  interface_logical_name: str()
+  network: str(ref='network')
+  administrative_distance: int(min=1, max=255, required=False)
+
+domains_devices_devices_vrfs_eigrp_interfaces:
+  interface_logical_name: str()
+  hello_interval: int(min=1, max=65535, required=False)
+  hold_time: int(min=1, max=65535, required=False)
+  split_horizon: bool(required=False)
+  delay_time: int(min=1, max=16777215, required=False)
+  md5_authentication: bool(required=False)
+  authentication_key_type: enum("UNENCRYPTED", "ENCRYPTED", "AUTHKEY", required=False)
+  authentication_key_id: int(min=0, max=255, required=False)
+  authentication_key: str(required=False)
+
+domains_devices_devices_vrfs_bfds:
+  interface_logical_name: regex('^[a-zA-Z0-9_.+ -]{1,64}$', required=False)
+  hop_type: enum("SINGLE_HOP", "MULTI_HOP")
+  slow_timer: int(min=1000, max=30000, required=False)
+  bfd_template: str(ref='bfd_template')
+  source_host_object: str(required=False, ref='network')
+  destination_host_object: str(required=False, ref='network')
+
+domains_devices_devices_bgp_general_settings:
+  as_number: str()
+  aggregate_timer: int(min=6, max=60, required=False)
+  as_number_in_path_attribute: int(min=0, max=254, required=False)
+  compare_med_from_different_neighbors: bool(required=False)
+  compare_router_id_in_path: bool(required=False)
+  default_local_preference: int(min=0, max=4294967295, required=False)
+  enforce_first_peer_as: bool(required=False)
+  graceful_restart: bool(required=False)
+  graceful_restart_restart_time: int(min=1, max=3600, required=False)
+  graceful_restart_stale_path_time: int(min=1, max=3600, required=False)
+  hold_time: int(min=0, max=65535, required=False)
+  keepalive_interval: int(min=0, max=65535, required=False)
+  log_neighbor_changes: bool(required=False)
+  min_hold_time: int(min=0, max=65535, required=False)
+  missing_med_as_best: bool(required=False)
+  next_hop_address_tracking: bool(required=False)
+  next_hop_delay_interval: int(min=0, max=100, required=False)
+  pick_best_med: bool(required=False)
+  reset_session_upon_failover: bool(required=False)
+  router_id: str(required=False)
+  scanning_interval: int(min=5, max=60, required=False)
+  tcp_path_mtu_discovery: bool(required=False)
+  use_dot_notation: bool(required=False)
+
+domains_devices_devices_vrfs_physical_interfaces:
+  name: str()
+  mode: enum("INLINE", "PASSIVE", "TAP", "ERSPAN", "NONE", "SWITCHPORT", required=False)
+  active_mac_address: str(max=17, required=False)
+  allow_full_fragment_reassembly: bool(required=False)
+  arp_table_entries: list(include("domains_devices_devices_vrfs_interfaces_arp_table_entries"), required=False)
+  auto_negotiation: bool(required=False)
+  description: str(max=255, required=False)
+  duplex: enum("AUTO", "FULL", "HALF", required=False)
+  anti_spoofing: bool(required=False)
+  sgt_propagate: bool(required=False)
+  enabled: bool(required=False)
+  fec_mode: enum("AUTO", "CL108RS", "CL74FC", "CL91RS", "DISABLE", required=False)
+  flow_control_send: bool(required=False)
+  ip_based_monitoring: bool(required=False)
+  ip_based_monitoring_next_hop: ip(required=False)
+  ip_based_monitoring_type: enum("AUTO", "PEER_IPV4", "PEER_IPV6", "AUTO4", "AUTO6", required=False)
+  ipv4_address_pool: str(required=False, ref='ipv4_address_pool')
+  ipv4_dhcp_obtain_default_route: bool(required=False)
+  ipv4_dhcp_default_route_metric: int(min=1, max=255, required=False)
+  ipv4_pppoe_authentication: enum("PAP", "CHAP", "MSCHAP", required=False)
+  ipv4_pppoe_password: str(required=False)
+  ipv4_pppoe_route_metric: int(min=1, max=255, required=False)
+  ipv4_pppoe_route_settings: bool(required=False)
+  ipv4_pppoe_store_credentials_in_flash: bool(required=False)
+  ipv4_pppoe_user: str(required=False)
+  ipv4_pppoe_vpdn_group_name: str(required=False)
+  ipv4_static_address: ip(required=False)
+  ipv4_static_netmask: int(min=1, max=31, required=False)
+  ipv6_addresses: list(include("domains_devices_devices_vrfs_interfaces_ipv6_addresses"), required=False)
+  ipv6_dad_attempts: int(min=0, max=600, required=False)
+  ipv6_dhcp_obtain_default_route: bool(required=False)
+  ipv6_dhcp: bool(required=False)
+  ipv6_dhcp_client_pd_hint_prefixes: str(required=False)
+  ipv6_dhcp_client_pd_prefix_name: str(required=False)
+  ipv6: bool(required=False)
+  ipv6_auto_config: bool(required=False)
+  ipv6_dad: bool(required=False)
+  ipv6_dhcp_address_config: bool(required=False)
+  ipv6_enable_dhcp_nonaddress_config: bool(required=False)
+  ipv6_ra: bool(required=False)
+  ipv6_enforce_eui: bool(required=False)
+  ipv6_link_local_address: str(required=False)
+  ipv6_ns_interval: int(min=1000, max=3600000, required=False)
+  ipv6_prefixes: list(include("domains_devices_devices_vrfs_interfaces_ipv6_prefixes"), required=False)
+  ipv6_ra_interval: int(min=3, max=1800, required=False)
+  ipv6_ra_life_time: int(min=0, max=9000, required=False)
+  ipv6_reachable_time: int(min=1000, max=3600000, required=False)
+  lldp_receive: bool(required=False)
+  lldp_transmit: bool(required=False)
+  logical_name: regex('^[a-zA-Z0-9_.+-]{1,64}$', required=False)
+  management_access: bool(required=False)
+  management_access_network_objects: list(str(ref='network'), required=False)
+  management_only: bool(required=False)
+  mtu: int(min=64, max=9198, required=False)
+  nve_only: bool(required=False)
+  override_default_fragment_setting_chain: int(min=1, max=8200, required=False)
+  override_default_fragment_setting_size: int(min=1, max=30000, required=False)
+  override_default_fragment_setting_timeout: int(min=1, max=30, required=False)
+  priority: int(min=0, max=65535, required=False)
+  security_zone: str(required=False, ref='interface_object')
+  speed: enum("AUTO", "TEN", "HUNDRED", "THOUSAND", "TEN_THOUSAND", "TWENTY_FIVE_THOUSAND", "FORTY_THOUSAND", "HUNDRED_THOUSAND", "TWO_HUNDRED_THOUSAND", "DETECT_SFP", required=False)
+  standby_mac_address: str(required=False)
+  monitor_interface: bool(required=False)
+  ipv4_standby_address: ip(required=False)
+  ha_active_mac_address: str(required=False)
+  ha_standby_mac_address: str(required=False)
+
+domains_devices_devices_vrfs_interfaces_arp_table_entries:
+  enabled: bool()
+  ip_address: ip()
+  mac_address: str(max=17)
+
+domains_devices_devices_vrfs_interfaces_ipv6_addresses:
+  address: str()
+  enforce_eui: bool(required=False)
+  prefix: str()
+
+domains_devices_devices_vrfs_interfaces_ipv6_prefixes:
+  address: str()
+  default: bool()
+
+domains_devices_devices_vrfs_etherchannel_interfaces:
+  name: str(max=255)
+  mode: enum("INLINE", "PASSIVE", "TAP", "ERSPAN", "NONE", "SWITCHPORT",  required=False)
+  active_mac_address: str(max=17, required=False)
+  allow_full_fragment_reassembly: bool(required=False)
+  arp_table_entries: list(include("domains_devices_devices_vrfs_interfaces_arp_table_entries"), required=False)
+  auto_negotiation: bool(required=False)
+  description: str(max=255, required=False)
+  duplex: enum("AUTO", "FULL", "HALF", required=False)
+  anti_spoofing: bool(required=False)
+  sgt_propagate: bool(required=False)
+  enabled: bool(required=False)
+  fec_mode: enum("AUTO", "CL108RS", "CL74FC", "CL91RS", "DISABLE", required=False)
+  flow_control_send: bool(required=False)
+  ip_based_monitoring: bool(required=False)
+  ip_based_monitoring_next_hop: ip(required=False)
+  ip_based_monitoring_type: enum("AUTO", "PEER_IPV4", "PEER_IPV6", "AUTO4", "AUTO6", required=False)
+  ipv4_address_pool: str(required=False, ref='ipv4_address_pool')
+  ipv4_dhcp_obtain_default_route: bool(required=False)
+  ipv4_dhcp_default_route_metric: int(min=1, max=255, required=False)
+  ipv4_pppoe_authentication: enum("PAP", "CHAP", "MSCHAP", required=False)
+  ipv4_pppoe_password: str(required=False)
+  ipv4_pppoe_route_metric: int(min=1, max=255, required=False)
+  ipv4_pppoe_route_settings: bool(required=False)
+  ipv4_pppoe_store_credentials_in_flash: bool(required=False)
+  ipv4_pppoe_user: str(required=False)
+  ipv4_pppoe_vpdn_group_name: str(required=False)
+  ipv4_static_address: ip(required=False)
+  ipv4_static_netmask: int(min=1, max=31, required=False)
+  ipv6_addresses: list(include("domains_devices_devices_vrfs_interfaces_ipv6_addresses"), required=False)
+  ipv6_dad_attempts: int(min=0, max=600, required=False)
+  ipv6_dhcp_obtain_default_route: bool(required=False)
+  ipv6_dhcp: bool(required=False)
+  ipv6_dhcp_client_pd_hint_prefixes: str(required=False)
+  ipv6_dhcp_client_pd_prefix_name: str(required=False)
+  ipv6: bool(required=False)
+  ipv6_auto_config: bool(required=False)
+  ipv6_dad: bool(required=False)
+  ipv6_dhcp_address_config: bool(required=False)
+  ipv6_dhcp_nonaddress_config: bool(required=False)
+  ipv6_ra: bool(required=False)
+  ipv6_enforce_eui: bool(required=False)
+  ipv6_link_local_address: str(required=False)
+  ipv6_ns_interval: int(min=1000, max=3600000, required=False)
+  ipv6_prefixes: list(include("domains_devices_devices_vrfs_interfaces_ipv6_prefixes"), required=False)
+  ipv6_ra_interval: int(min=3, max=1800, required=False)
+  ipv6_ra_life_time: int(min=0, max=9000, required=False)
+  ipv6_reachable_time: int(min=1000, max=3600000, required=False)
+  lldp_receive: bool(required=False)
+  lldp_transmit: bool(required=False)
+  logical_name: regex('^[a-zA-Z0-9_.+-]{1,64}$', required=False)
+  management_access: bool(required=False)
+  management_access_network_objects: list(str(ref='network'), required=False)
+  management_only: bool(required=False)
+  mtu: int(min=64, max=9198, required=False)
+  nve_only: bool(required=False)
+  override_default_fragment_setting_chain: int(min=1, max=8200, required=False)
+  override_default_fragment_setting_size: int(min=1, max=30000, required=False)
+  override_default_fragment_setting_timeout: int(min=1, max=30, required=False)
+  priority: int(min=0, max=65535, required=False)
+  security_zone: str(required=False, ref='interface_object')
+  selected_interfaces: list(str(), required=False)
+  speed: enum("AUTO", "TEN", "HUNDRED", "THOUSAND", "TEN_THOUSAND", "TWENTY_FIVE_THOUSAND", "FORTY_THOUSAND", "HUNDRED_THOUSAND", "TWO_HUNDRED_THOUSAND", "DETECT_SFP", required=False)
+  standby_mac_address: str(required=False)
+  monitor_interface: bool(required=False)
+  ipv4_standby_address: ip(required=False)
+  ha_active_mac_address: str(required=False)
+  ha_standby_mac_address: str(required=False)
+
+domains_devices_devices_vrfs_sub_interfaces:
+  name: str(max=255)
+  mode: enum("INLINE", "PASSIVE", "TAP", "ERSPAN", "NONE", "SWITCHPORT",  required=False)
+  active_mac_address: str(max=17, required=False)
+  allow_full_fragment_reassembly: bool(required=False)
+  arp_table_entries: list(include("domains_devices_devices_vrfs_interfaces_arp_table_entries"), required=False)
+  description: str(max=255, required=False)
+  anti_spoofing: bool(required=False)
+  sgt_propagate: bool(required=False)
+  enabled: bool(required=False)
+  ip_based_monitoring: bool(required=False)
+  ip_based_monitoring_next_hop: ip(required=False)
+  ip_based_monitoring_type: enum("AUTO", "PEER_IPV4", "PEER_IPV6", "AUTO4", "AUTO6", required=False)
+  ipv4_dhcp_obtain_default_route: bool(required=False)
+  ipv4_dhcp_default_route_metric: int(min=1, max=255, required=False)
+  ipv4_pppoe_authentication: enum("PAP", "CHAP", "MSCHAP", required=False)
+  ipv4_pppoe_password: str(required=False)
+  ipv4_pppoe_route_metric: int(min=1, max=255, required=False)
+  ipv4_pppoe_route_settings: bool(required=False)
+  ipv4_pppoe_store_credentials_in_flash: bool(required=False)
+  ipv4_pppoe_user: str(required=False)
+  ipv4_pppoe_vpdn_group_name: str(required=False)
+  ipv4_static_address: ip(required=False)
+  ipv4_static_netmask: int(min=1, max=31, required=False)
+  ipv6_addresses: list(include("domains_devices_devices_vrfs_interfaces_ipv6_addresses"), required=False)
+  ipv6_dad_attempts: int(min=0, max=600, required=False)
+  ipv6_dhcp_obtain_default_route: bool(required=False)
+  ipv6_dhcp: bool(required=False)
+  ipv6_dhcp_client_pd_hint_prefixes: str(required=False)
+  ipv6_dhcp_client_pd_prefix_name: str(required=False)
+  ipv6: bool(required=False)
+  ipv6_auto_config: bool(required=False)
+  ipv6_dad: bool(required=False)
+  ipv6_dhcp_address_config: bool(required=False)
+  ipv6_dhcp_nonaddress_config: bool(required=False)
+  ipv6_ra: bool(required=False)
+  ipv6_enforce_eui: bool(required=False)
+  ipv6_link_local_address: str(required=False)
+  ipv6_ns_interval: int(min=1000, max=3600000, required=False)
+  ipv6_prefixes: list(include("domains_devices_devices_vrfs_interfaces_ipv6_prefixes"), required=False)
+  ipv6_ra_interval: int(min=3, max=1800, required=False)
+  ipv6_ra_life_time: int(min=0, max=9000, required=False)
+  ipv6_reachable_time: int(min=1000, max=3600000, required=False)
+  logical_name: regex('^[a-zA-Z0-9_.+-]{1,64}$', required=False)
+  management_only: bool(required=False)
+  mtu: int(min=64, max=9198, required=False)
+  override_default_fragment_setting_chain: int(min=1, max=8200, required=False)
+  override_default_fragment_setting_size: int(min=1, max=30000, required=False)
+  override_default_fragment_setting_timeout: int(min=1, max=30, required=False)
+  priority: int(min=0, max=65535, required=False)
+  security_zone: str(required=False, ref='interface_object')
+  standby_mac_address: str(required=False)
+  vlan: int(min=1, max=4094)
+  monitor_interface: bool(required=False)
+  ipv4_standby_address: ip(required=False)
+  ha_active_mac_address: str(required=False)
+  ha_standby_mac_address: str(required=False)
+
+domains_devices_devices_vrfs_loopback_interfaces:
+  id: int(min=1, max=1024)
+  description: str(max=255, required=False)
+  enabled: bool(required=False)
+  ipv4_static_address: ip(required=False)
+  ipv4_static_netmask: int(min=1, max=31, required=False)
+  ipv6_addresses: list(include("domains_devices_devices_vrfs_loopback_interfaces_ipv6_addresses"), required=False)
+  logical_name: regex('^[a-zA-Z0-9_.+-]{1,64}$', required=False)
+
+domains_devices_devices_vrfs_loopback_interfaces_ipv6_addresses:
+  address: str()
+  prefix: str()
+
+domains_devices_devices_vrfs_virtual_tunnel_interfaces:
+  logical_name: regex('^[a-zA-Z0-9_.+-]{1,64}$')
+  id: int(min=1, max=10413)
+  tunnel_mode: enum("ipv4", "ipv6")
+  tunnel_source_interface: str()
+  tunnel_type: enum("STATIC", "DYNAMIC")
+  borrow_ip_interface: str(required=False)
+  description: str(max=255, required=False)
+  enabled: bool(required=False)
+  http_based_application_monitoring: bool(required=False)
+  ip_based_monitoring_peer_ip: str(required=False)
+  ipv4_static_address: ip(required=False)
+  ipv4_static_netmask: int(min=1, max=31, required=False)
+  ipv6_address: str(required=False)
+  ipv6_prefix: str(required=False)
+  priority: int(min=0, max=65535, required=False)
+  security_zone: str(required=False, ref='interface_object')
+  tunnel_source_interface_ipv6_address: str(required=False)
+
+domains_devices_devices_vrfs_ipv4_static_routes:
+  name: regex('^[a-zA-Z0-9_.+-]{1,64}$')
+  gateway: include("domains_devices_devices_ipv4_static_routes_gateway", required=False)
+  interface_logical_name: str()
+  metric: int(min=1, max=254, required=False)
+  selected_networks: list(str(ref='network'))
+  is_tunneled: bool(required=False)
+
+domains_devices_devices_ipv4_static_routes_gateway:
+  object: str(required=False, ref='network')
+  literal: ip(required=False)
+
+domains_devices_devices_vrfs_ipv6_static_routes:
+  name: regex('^[a-zA-Z0-9_.+-]{1,64}$')
+  gateway: include("domains_devices_devices_ipv6_static_routes_gateway")
+  interface_logical_name: str()
+  metric: int(min=1, max=254, required=False)
+  selected_networks: list(str(ref='network'))
+  is_tunneled: bool(required=False)
+
+domains_devices_devices_ipv6_static_routes_gateway:
+  object: str(required=False, ref='network')
+  literal: str(required=False)
+
+domains_devices_ftd_platform_settings:
+  name: regex('^[a-zA-Z0-9_.+ -]{1,64}$')
+  description: str(max=255, required=False)
+  banner: include("domains_devices_ftd_platform_settings_banner", required=False)
+  http_access: include("domains_devices_ftd_platform_settings_http_access", required=False)
+  icmp_access: include("domains_devices_ftd_platform_settings_icmp_access", required=False)
+  ssh_accesses: list(include("domains_devices_ftd_platform_settings_ssh_access"), required=False)
+  snmp: include("domains_devices_ftd_platform_settings_snmp", required=False)
+  syslog: include("domains_devices_ftd_platform_settings_syslog", required=False)
+  time_synchronization: include("domains_devices_ftd_platform_settings_time_synchronization", required=False)
+
+domains_devices_ftd_platform_settings_banner:
+  text: str()
+
+domains_devices_ftd_platform_settings_http_access:
+  server_enabled: bool(required=False)
+  server_port: int(min=1, max=65535, required=False)
+  configurations: list(include("domains_devices_ftd_platform_settings_http_access_configurations"), required=False)
+
+domains_devices_ftd_platform_settings_http_access_configurations:
+  source_network_object: str(ref='network')
+  interface_literals: list(str(), required=False)
+  interface_objects: list(str(ref='interface_object'), required=False)
+
+domains_devices_ftd_platform_settings_icmp_access:
+  rate_limit: int(min=1, max=100, required=False)
+  burst_size: int(min=1, max=10, required=False)
+  configurations: list(include("domains_devices_ftd_platform_settings_icmp_access_configurations"), required=False)
+
+domains_devices_ftd_platform_settings_icmp_access_configurations:
+  action: enum("Permit", "Deny")
+  icmp_service_object: str(ref='service')
+  source_network_object: str(ref='network')
+  interface_literals: list(str(), required=False)
+  interface_objects: list(str(ref='interface_object'), required=False)
+
+domains_devices_ftd_platform_settings_ssh_access:
+  source_network_object: str(ref='network')
+  interface_literals: list(str(), required=False)
+  interface_objects: list(str(ref='interface_object'), required=False)
+
+domains_devices_ftd_platform_settings_snmp:
+  server_enabled: bool()
+  server_port: int(min=1, max=65535, required=False)
+  read_community: str(max=32, required=False)
+  system_administrator: str(max=127, required=False)
+  location: str(max=127, required=False)
+  management_hosts: list(include("domains_devices_ftd_platform_settings_management_hosts"), required=False)
+  snmpv3_users: list(include("domains_devices_ftd_platform_settings_snmpv3_users"), required=False)
+  traps: include("domains_devices_ftd_platform_settings_snmp_traps", required=False)
+
+domains_devices_ftd_platform_settings_management_hosts:
+  network_object: str(ref='network')
+  snmp_version: enum("SNMPv1", "SNMPv2c", "SNMPv3")
+  username: str(required=False)
+  read_community: str(required=False)
+  poll: bool(required=False)
+  trap: bool(required=False)
+  trap_port: int(min=1, max=65535, required=False)
+  use_management_interface: bool(required=False)
+  interface_literals: list(str(), required=False)
+  interface_objects: list(str(ref='interface_object'), required=False)
+
+domains_devices_ftd_platform_settings_snmpv3_users:
+  security_level: enum("Auth", "NoAuth", "Priv")
+  username: str(max=32)
+  password_type: enum("Clear", "Encrypted", required=False)
+  authentication_algorithm: enum("SHA", "SHA224", "SHA256", "SHA384", required=False)
+  authentication_password: str(max=256, required=False)
+  encryption_algorithm: enum("AES128", "AES192", "AES256", required=False)
+  encryption_password: str(max=256, required=False)
+
+domains_devices_ftd_platform_settings_snmp_traps:
+  syslog: bool(required=False)
+  authentication: bool(required=False)
+  link_up: bool(required=False)
+  link_down: bool(required=False)
+  cold_start: bool(required=False)
+  warm_start: bool(required=False)
+  field_replacement_unit_insert: bool(required=False)
+  field_replacement_unit_delete: bool(required=False)
+  configuration_change: bool(required=False)
+  connection_limit_reached: bool(required=False)
+  nat_packet_discard: bool(required=False)
+  cpu_rising: bool(required=False)
+  cpu_rising_threshold: int(min=10, max=94, required=False)
+  cpu_rising_interval: int(min=1, max=60, required=False)
+  memory_rising: bool(required=False)
+  memory_rising_threshold: int(min=50, max=695, required=False)
+  failover_state: bool(required=False)
+  cluster_state: bool(required=False)
+  peer_flap: bool(required=False)
+
+domains_devices_ftd_platform_settings_syslog:
+  logging_setup: include("domains_devices_ftd_platform_settings_syslog_logging_setup", required=False)
+  logging_destinations: list(include("domains_devices_ftd_platform_settings_syslog_logging_destinations"), required=False)
+  email_setup: include("domains_devices_ftd_platform_settings_syslog_email_setup", required=False)
+  event_lists: list(include("domains_devices_ftd_platform_settings_syslog_event_lists"), required=False, primary_key='name')
+  rate_limits: list(include("domains_devices_ftd_platform_settings_syslog_rate_limits"), required=False)
+  settings: include("domains_devices_ftd_platform_settings_syslog_settings", required=False)
+  servers: include("domains_devices_ftd_platform_settings_syslog_servers", required=False)
+
+domains_devices_ftd_platform_settings_syslog_logging_setup:
+  logging_enabled: bool(required=False)
+  logging_on_failover_standby_unit_enabled: bool(required=False)
+  emblem_format: bool(required=False)
+  send_debug_messages_as_syslog: bool(required=False)
+  internal_buffer_memory_size: int(min=4096, max=52428800, required=False)
+  fmc_logging_mode: enum("OFF", "ALL", "VPN")
+  fmc_logging_level: enum("EMERG", "ALERT", "CRIT", "ERR", "WARNING", "NOTICE", "INFO", "DEBUG", required=False)
+  ftp_server_host: str(required=False, ref='network')
+  ftp_server_username: str(required=False)
+  ftp_server_path: str(required=False)
+  ftp_server_password: str(required=False)
+  flash_enabled: bool(required=False)
+  flash_maximum_space: int(min=4, max=8044176, required=False)
+  flash_minimum_free_space: int(min=0, max=8044176, required=False)
+
+domains_devices_ftd_platform_settings_syslog_logging_destinations:
+  destination: enum("INTERNAL_BUFFER", "CONSOLE", "SYSLOG_SERVERS", "SNMP_TRAP", "EMAIL", "SSH_SESSION")
+  global_event_class_filter_criteria: enum("SEVERITY", "EVENT_LIST", "DISABLE")
+  global_event_class_filter_value: str(required=False)
+  event_class_filters: list(include("domains_devices_ftd_platform_settings_syslog_logging_destinations_event_class_filters"), required=False)
+
+domains_devices_ftd_platform_settings_syslog_logging_destinations_event_class_filters:
+  class: enum("AUTH", "BRIDGE", "CA", "CONFIG", "CSD", "DAP", "EAPOUDP", "EIGRP", "HA", "IDS", "IP", "IPAA", "IPS", "NP", "OSPF", "RM", "RULE_ENGINE", "SESSION", "SNMP", "SSL", "SVC", "SYS", "TAG_SWITCHING", "VM", "VPDN", "VPN", "VPNC", "VPNFO", "VPNLB", "WEBFO", "WEBVPN")
+  severity: enum("EMERG", "ALERT", "CRIT", "ERR", "WARNING", "NOTICE", "INFO", "DEBUG")
+
+domains_devices_ftd_platform_settings_syslog_email_setup:
+  source_email_address: str()
+  destinations: list(include("domains_devices_ftd_platform_settings_syslog_email_setup_destinations"), required=False)
+
+domains_devices_ftd_platform_settings_syslog_email_setup_destinations:
+  email_addresses: list(str())
+  logging_level: enum("EMERG", "ALERT", "CRIT", "ERR", "WARNING", "NOTICE", "INFO", "DEBUG")
+
+domains_devices_ftd_platform_settings_syslog_event_lists:
+  name: regex('^[a-zA-Z0-9_ -]{1,64}$')
+  event_classes: list(include("domains_devices_ftd_platform_settings_syslog_event_lists_event_classes"), required=False)
+  message_ids: list(str(), required=False)
+
+domains_devices_ftd_platform_settings_syslog_event_lists_event_classes:
+  class: enum("ACCESS_LIST", "APPLICATION_FIREWALL", "AUTH", "BOTNET_TRAFFIC_FILTERING", "BRIDGE", "CA", "CARD_MANAGEMENT", "CLUSTERING", "CONFIG", "CSD", "CTS", "DAP", "EAPOUDP", "EIGRP", "EMAIL", "ENVIRONMENT_MONITORING", "HA", "IDENTITY_BASED_FIREWALL", "IDS", "IKEV2_TOOLKIT", "IP", "IPAA", "IPS", "IPV6", "LICENSING", "MDM_PROXY", "NACPOLICY", "NACSETTINGS", "NAT_AND_PAT", "NETWORK_ACCESS_POINT", "NP", "NP_SSL", "OSPF", "PASSWORD_ENCRYPTION", "PHONE_PROXY", "RIP", "RM", "RULE_ENGINE", "SCANSAFE", "SESSION", "SMART_CALL_HOME", "SNMP", "SSL", "SVC", "SYS", "TAG_SWITCHING", "THREAT_DETECTION", "TRANSACTIONAL_RULE_ENGINE_TRE", "UC_IMS", "VM", "VPDN", "VPN", "VPNC", "VPNFO", "VPNLB", "VXLAN", "WEBFO", "WEBVPN")
+  severity: enum("EMERG", "ALERT", "CRIT", "ERR", "WARNING", "NOTICE", "INFO", "DEBUG")
+
+domains_devices_ftd_platform_settings_syslog_rate_limits:
+  type: enum("LOG_LEVEL", "SYSLOG_ID")
+  value: str()
+  number_of_messages: int(min=1, max=2147483647)
+  interval: int(min=1, max=2147483647, required=False)
+
+domains_devices_ftd_platform_settings_syslog_settings:
+  facility: enum("LOCAL0", "LOCAL1", "LOCAL2", "LOCAL3", "LOCAL4", "LOCAL5", "LOCAL6", "LOCAL7")
+  timestamp_format: enum("RFC_5424", "LEGACY")
+  device_id_source: enum("INTERFACE", "USERDEFINEDID", "HOSTNAME", required=False)
+  device_id_user_defined: str(required=False)
+  device_id_interface: str(required=False, ref='interface_object')
+  all_syslog_messages_enabled: bool(required=False)
+  all_syslog_messages_logging_level: enum("EMERG", "ALERT", "CRIT", "ERR", "WARNING", "NOTICE", "INFO", "DEBUG", required=False)
+  syslog_ids: list(include("domains_devices_ftd_platform_settings_syslog_settings_syslog_ids"), required=False)
+
+domains_devices_ftd_platform_settings_syslog_settings_syslog_ids:
+  syslog_id: str()
+  logging_level: enum("EMERG", "ALERT", "CRIT", "ERR", "WARNING", "NOTICE", "INFO", "DEBUG", "DEFAULT", required=False)
+  enabled: bool(required=False)
+
+domains_devices_ftd_platform_settings_syslog_servers:
+  allow_user_traffic_when_tcp_syslog_server_is_down: bool(required=False)
+  message_queue_size: int(min=0, max=8192, required=False)
+  servers: list(include("domains_devices_ftd_platform_settings_syslog_servers_server"), required=False)
+
+domains_devices_ftd_platform_settings_syslog_servers_server:
+  network_object: str(ref='network')
+  protocol: enum("UDP", "TCP", required=False)
+  port: int(min=1, max=65535, required=False)
+  emblem_format: bool(required=False)
+  secure_syslog: bool(required=False)
+  use_management_interface: bool(required=False)
+  interface_literals: list(str(), required=False)
+  interface_objects: list(str(ref='interface_object'), required=False)
+
+domains_devices_ftd_platform_settings_time_synchronization:
+  mode: enum("SYNC_VIA_MGMT_CENTER_NTP", "SYNC_VIA_NTP_SERVER")
+  ntp_servers: list(str(), required=False)
+
+domains_policies_access_control_policies:
+  name: regex('^[a-zA-Z0-9_ -\.]{1,}$')
+  description: str(max=255, required=False)
+  default_action: enum("BLOCK", "TRUST", "PERMIT", "NETWORK_DISCOVERY", "INHERIT_FROM_PARENT", required=False)
+  base_intrusion_policy: str(required=False, ref='intrusion_policy')
+  base_variable_set: str(required=False, ref='variable_set')
+  log_connection_begin: bool(required=False)
+  log_connection_end: bool(required=False)
+  send_events_to_fmc: bool(required=False)
+  send_syslog: bool(required=False)
+  syslog_severity: enum("ALERT", "CRIT", "DEBUG", "EMERG", "ERR", "INFO", "NOTICE", "WARNING", required=False)
+  snmp_alert: str(required=False, ref='snmp_alert')
+  syslog_alert: str(required=False, ref='syslog_alert')
+  prefilter_policy: str(required=False, ref='prefilter_policy')
+  categories: list(include("domain_policies_access_control_policies_categories"), required=False, primary_key='name', ref_name='acp_category')
+  access_rules: list(include("domain_policies_access_control_policies_rules"), required=False, primary_key='name')
+  logging: include("domains_policies_access_control_policies_logging", required=False)
+
+domains_policies_access_control_policies_logging:
+  syslog_alert: str(required=False, ref='syslog_alert')
+  syslog_use_platform_settings: bool(required=False)
+  syslog_platform_settings_severity: enum("ALERT", "CRIT", "DEBUG", "EMERG", "ERR", "INFO", "NOTICE", "WARNING", required=False)
+  ips_events_send_syslog: bool(required=False)
+  ips_events_syslog_severity: enum("ALERT", "CRIT", "DEBUG", "EMERG", "ERR", "INFO", "NOTICE", "WARNING", required=False)
+  ips_events_syslog_alert: str(required=False, ref='syslog_alert')
+  file_and_malware_events_send_syslog: bool(required=False)
+  file_and_malware_events_syslog_severity: enum("ALERT", "CRIT", "DEBUG", "EMERG", "ERR", "INFO", "NOTICE", "WARNING", required=False)
+  file_and_malware_events_syslog_alert: str(required=False, ref='syslog_alert')
+
+domain_policies_access_control_policies_categories:
+  name: regex('^[^|,.$#;{}=<>]{1,29}$')
+  section: enum("mandatory", "default", required=False)
+
+domain_policies_access_control_policies_rules:
+  name: str(min=1, max=50)
+  action: enum("ALLOW", "TRUST", "BLOCK", "MONITOR", "BLOCK_RESET", "BLOCK_INTERACTIVE", "BLOCK_RESET_INTERACTIVE")
+  applications: list(str(ref='application'), required=False, unique=True)
+  application_filter_objects: list(str(ref='application_filter'), required=False, unique=True)
+  category: regex('^[^|,.$#;{}=<>]{1,29}$', required=False, ref='acp_category')
+  destination_dynamic_objects: list(str(ref='dynamic_object'),required=False, unique=True)
+  destination_geolocations: list(str(ref='geolocation'),required=False, unique=True)
+  destination_network_literals: list(str(),required=False, unique=True)
+  destination_network_objects: list(str(ref='network'),required=False, unique=True)
+  destination_port_literals: list(include("domain_policies_access_control_policies_destination_port_literals"), required=False)
+  destination_port_objects: list(str(ref='service'),required=False, unique=True)
+  destination_sgts: list(str(ref='sgt'),required=False, unique=True)
+  destination_zones: list(str(ref='interface_object'),required=False, unique=True)
+  enabled: bool(required=False)
+  endpoint_device_types: list(str(ref='endpoint_device_type'),required=False, unique=True)
+  file_policy: str(required=False, ref='file_policy')
+  intrusion_policy: str(required=False, ref='intrusion_policy')
+  log_connection_begin: bool(required=False)
+  log_connection_end: bool(required=False)
+  log_files: bool(required=False)
+  section: enum("mandatory", "default", required=False)
+  send_events_to_fmc: bool(required=False)
+  send_syslog: bool(required=False)
+  snmp_alert: str(required=False, ref='snmp_alert')
+  source_dynamic_objects: list(str(ref='dynamic_object'),required=False, unique=True)
+  source_geolocations: list(str(ref='geolocation'),required=False, unique=True)
+  source_network_literals: list(str(),required=False, unique=True)
+  source_network_objects: list(str(ref='network'),required=False, unique=True)
+  source_port_literals: list(include("domain_policies_access_control_policies_source_port_literals"), required=False)
+  source_port_objects: list(str(ref='service'),required=False, unique=True)
+  source_sgts: list(str(ref='sgt'),required=False, unique=True)
+  source_zones: list(str(ref='interface_object'),required=False, unique=True)
+  syslog_alert: str(required=False, ref='syslog_alert')
+  syslog_severity: enum("ALERT", "CRIT", "DEBUG", "EMERG", "ERR", "INFO", "NOTICE", "WARNING", required=False)
+  url_objects: list(str(ref='url'),required=False, unique=True)
+  url_literals: list(str(),required=False, unique=True)
+  variable_set: str(required=False, ref='variable_set')
+  time_range: str(required=False, ref='time_range')
+  vlan_tag_objects: list(str(ref='vlan_tag'),required=False, unique=True)
+  vlan_tag_literals: list(include("domain_policies_access_control_policies_rules_vlan_tag_literals"),required=False)
+
+domain_policies_access_control_policies_destination_port_literals:
+  protocol: enum("ALL", "ICMP", "IGMP", "TCP", "UDP", "RDP", "GRE", "ESP", "AH", "ETHERIP")
+  port: any(str(), int(min=1, max=65535), required=False)
+  icmp_type: any(enum("Any"), int(min=0, max=41), required=False)
+  icmp_code: int(min=0, max=16, required=False)
+
+domain_policies_access_control_policies_source_port_literals:
+  protocol: enum("TCP", "UDP")
+  port: any(str(), int(min=1, max=65535), required=False)
+
+domain_policies_access_control_policies_rules_vlan_tag_literals:
+  start_tag: int(min=1, max=4095)
+  end_tag: int(min=1, max=4095, required=False)
+
+domains_policies_ftd_nat_policies:
+  name: regex('^[a-zA-Z0-9_ -.]{1,64}$')
+  description: str(max=255, required=False)
+  auto_nat_rules: list(include("domains_policies_ftd_nat_policies_auto_nat_rules"), required=False)
+  manual_nat_rules: list(include("domains_policies_ftd_nat_policies_manual_nat_rules"), required=False)
+
+domains_policies_ftd_nat_policies_auto_nat_rules:
+  nat_type: enum("STATIC", "DYNAMIC")
+  destination_interface: str(required=False, ref='interface_object')
+  fall_through: bool(required=False)
+  ipv6: bool(required=False)
+  net_to_net: bool(required=False)
+  no_proxy_arp: bool(required=False)
+  original_network: str(ref='network')
+  original_port: int(min=1, max=65535, required=False)
+  route_lookup: bool(required=False)
+  protocol: enum("TCP", "UDP", required=False)
+  source_interface: str(required=False, ref='interface_object')
+  translate_dns: bool(required=False)
+  translated_network: str(required=False, ref='network')
+  translated_network_is_destination_interface: bool(required=False)
+  translated_port: int(min=1, max=65535, required=False)
+  pat_block_allocation: bool(required=False)
+  pat_extended_table: bool(required=False)
+  pat_flat_port_range: bool(required=False)
+  pat_include_reserved_ports: bool(required=False)
+  pat_round_robin_allocation: bool(required=False)
+  pat_use_interface_address: bool(required=False)
+  pat_address: str(required=False, ref='network')
+
+domains_policies_ftd_nat_policies_manual_nat_rules:
+  nat_type: enum("STATIC", "DYNAMIC")
+  section: enum("after_auto", "before_auto", "AFTER_AUTO", "BEFORE_AUTO")
+  description: str(max=255, required=False)
+  destination_interface: str(required=False, ref='interface_object')
+  enabled: bool(required=False)
+  fall_through: bool(required=False)
+  interface_in_original_destination: bool(required=False)
+  interface_in_translated_source: bool(required=False)
+  ipv6: bool(required=False)
+  net_to_net: bool(required=False)
+  no_proxy_arp: bool(required=False)
+  original_destination: str(required=False, ref='network')
+  original_destination_port: str(required=False, ref='service')
+  original_source: str(required=False, ref='network')
+  original_source_port: str(required=False, ref='service')
+  route_lookup: bool(required=False)
+  source_interface: str(required=False, ref='interface_object')
+  translate_dns: bool(required=False)
+  translated_destination: str(required=False, ref='network')
+  translated_destination_port: str(required=False, ref='service')
+  translated_source: str(required=False, ref='network')
+  translated_source_port: str(required=False, ref='service')
+  unidirectional: bool(required=False)
+  pat_block_allocation: bool(required=False)
+  pat_extended_table: bool(required=False)
+  pat_flat_port_range: bool(required=False)
+  pat_include_reserved_ports: bool(required=False)
+  pat_round_robin_allocation: bool(required=False)
+  pat_use_interface_address: bool(required=False)
+  pat_address: str(required=False, ref='network')
+
+domains_policies_prefilter_policies:
+  name: regex('^[a-zA-Z0-9_.+ -]{1,64}$')
+  description: str(max=255, required=False)
+  default_action: enum("BLOCK_TUNNELS", "ANALYZE_TUNNELS", required=False)
+  log_connection_begin: bool(required=False)
+  log_connection_end: bool(required=False)
+  send_events_to_fmc: bool(required=False)
+  snmp_alert: str(required=False, ref='snmp_alert')
+  syslog_alert: str(required=False, ref='syslog_alert')
+  rules: list(include("domains_policies_prefilter_policies_rules"), required=False, primary_key='name')
+
+domains_policies_prefilter_policies_rules:
+  name: str(min=1, max=50)
+  action: enum("FASTPATH", "ANALYZE", "BLOCK")
+  rule_type: enum("PREFILTER", "TUNNEL")
+  bidirectional: bool(required=False)
+  destination_interfaces: list(str(ref='interface_object'), required=False, unique=True)
+  destination_network_literals: list(ip(), required=False, unique=True)
+  destination_network_objects: list(str(ref='network'), required=False, unique=True)
+  destination_port_literals: list(include("domains_policies_prefilter_policies_rules_destination_port_literals"), required=False)
+  destination_port_objects: list(str(ref='service'), required=False, unique=True)
+  enabled: bool(required=False)
+  encapsulation_ports: list(enum("GRE", "IP_IN_IP", "IPV6_IN_IP", "TEREDO"), required=False, unique=True)
+  log_connection_begin: bool(required=False)
+  log_connection_end: bool(required=False)
+  send_events_to_fmc: bool(required=False)
+  send_syslog: bool(required=False)
+  snmp_alert: str(required=False, ref='snmp_alert')
+  source_interfaces: list(str(ref='interface_object'), required=False, unique=True)
+  source_network_literals: list(ip(), required=False, unique=True)
+  source_network_objects: list(str(ref='network'), required=False, unique=True)
+  source_port_literals: list(include("domains_policies_prefilter_policies_rules_source_port_literals"), required=False)
+  source_port_objects: list(str(ref='service'), required=False, unique=True)
+  syslog_alert: str(required=False, ref='syslog_alert')
+  syslog_severity: enum("ALERT", "CRIT", "DEBUG", "EMERG", "ERR", "INFO", "NOTICE", "WARNING", required=False)
+  time_range: str(required=False, ref='time_range')
+  tunnel_zone: str(required=False, ref='tunnel_zone')
+  vlan_tag_literals: list(include("domains_policies_prefilter_policies_rules_vlan_tag_literals"), required=False)
+  vlan_tag_objects: list(str(ref='vlan_tag'), required=False, unique=True)
+
+domains_policies_prefilter_policies_rules_destination_port_literals:
+  port: any(str(), int(min=1, max=65535), required=False)
+  protocol: enum("ALL", "ICMP", "IGMP", "TCP", "UDP", "RDP", "GRE", "ESP", "AH")
+  icmp_type: any(enum("Any"), int(min=0, max=41), required=False)
+  icmp_code: int(min=0, max=16, required=False)
+
+domains_policies_prefilter_policies_rules_source_port_literals:
+  port: any(str(), int(min=1, max=65535), required=False)
+  protocol: enum("TCP", "UDP")
+
+domains_policies_prefilter_policies_rules_vlan_tag_literals:
+  start_tag: int(min=1, max=4095)
+  end_tag: int(min=1, max=4095, required=False)
+
+domains_policies_intrusion_policies:
+  name: str(min=1, max=50)
+  inspection_mode: enum("DETECTION", "PREVENTION", required=False)
+  base_policy: str(min=1, max=50)
+  description: str(max=255, required=False)
+
+domains_policies_network_analysis_policies:
+  name: str(min=1, max=50)
+  base_policy: enum("Balanced Security and Connectivity", "Connectivity Over Security", "Maximum Detection", "Security Over Connectivity")
+  inspection_mode: enum("DETECTION", "PREVENTION", required=False)
+  description: str(max=255, required=False)
+
+domains_policies_health_policies:
+  name: regex('^[a-zA-Z0-9_.+ -]{1,64}$')
+  description: str(max=255, required=False)
+  policy_type: enum("DevicePolicy")
+  is_default_policy: bool(required=False)
+  health_module_run_time_interval: int(min=5, max=60, required=False)
+  metric_collection_interval: int(min=1, max=60, required=False)
+  health_modules: list(include("domains_policies_health_policies_health_modules"), required=False, primary_key='name')
+
+domains_policies_health_policies_health_modules:
+  name: enum("hm_disk_status", "hm_asp_drop", "hm_tds", "hm_db", "hm_conn_status_sse", "hm_is5800_powersupply", "hm_card_reset", "hm_ntp_server", "hm_threat_grid_amp", "hm_ftd_ha", "hm_talosagent", "hm_conn_status_amp", "hm_snort_stats", "hm_critical_process", "hm_fsic", "hm_ftd_csdac_identity_services", "hm_deployed_configuration", "hm_ftd_config_resource", "hm_routing_stats", "hm_vpn_stats", "hm_snortstats", "hm_is5800_alarm", "hm_cluster", "hm_bypass", "hm_mu", "hm_reconfig_detection", "hm_xTLS", "hm_pathmonitoring", "hm_cpu", "hm_process", "hm_simu", "hm_fmcaccess_config_change", "hm_linkstate_propagation", "hm_adv_snort_stats", "hm_sdwan", "hm_static_analysis", "hm_chm", "hm_platform_faults", "hm_conn_stats", "hm_fxos_health", "hm_chassis_status_ftd", "hm_du", "hm_ifconfig", "hm_flow_offload", "hm_inlinelink_alarm")
+  enabled: bool(required=False)
+  type: enum("FTD", "FMC_FTD", "SENSOR", "FMC")
+  alert_severity: enum("Critical", "Major", "Warning", "Minor", "Info", required=False)
+  critical_threshold: int(min=1, max=99, required=False)
+  warning_threshold: int(min=1, max=99, required=False)
+  alert_configs: list(include("domains_policies_health_policies_health_modules_alert_configs"), required=False, primary_key='name')
+  custom_thresholds: list(include("domains_policies_health_policies_health_modules_custom_thresholds"), required=False)
+
+domains_policies_health_policies_health_modules_alert_configs:
+  name: str()
+  enabled: bool(required=False)
+  thresholds: list(include("domains_policies_health_policies_health_modules_alert_configs_thresholds"), required=False)
+
+domains_policies_health_policies_health_modules_alert_configs_thresholds:
+  type: enum("red", "yellow")
+  threshold: int(min=1, max=99)
+
+domains_policies_health_policies_health_modules_custom_thresholds:
+  type: enum("Red-FC", "Yellow-FC")
+  threshold: int(min=1, max=99)
+
+domains_policies_file_policies:
+  name: regex('^[a-zA-Z0-9_.+ -]{1,64}$')
+  block_encrypted_archives: bool(required=False)
+  block_uninspectable_archives: bool(required=False)
+  clean_list: bool(required=False)
+  custom_detection_list: bool(required=False)
+  description: str(max=255, required=False)
+  first_time_file_analysis: bool(required=False)
+  inspect_archives: bool(required=False)
+  max_archive_depth: int(min=1, max=3, required=False)
+  threat_score: enum("DISABLED", "MEDIUM", "High", "VERY_HIGH", required=False)
+  file_rules: list(include("domains_policies_file_policies_file_rules"), required=False)
+
+domains_policies_file_policies_file_rules:
+  action: enum("DETECT", "BLOCK_WITH_RESET", "DETECT_MALWARE", "BLOCK_MALWARE_WITH_RESET", "BLOCK_MALWARE")
+  application_protocol: enum("ANY", "HTTP", "SMTP", "IMAP", "POP3", "FTP", "SMB")
+  direction_of_transfer: enum("ANY", "UPLOAD", "DOWNLOAD")
+  file_categories: list(str(ref='file_category'), required=False, unique=True)
+  file_types: list(str(ref='file_type'), required=False, unique=True)
+  store_files: list(enum("MALWARE", "CUSTOM", "CLEAN", "UNKNOWN"), required=False, unique=True)
+
+domains_objects_hosts:
+  name: regex('^[a-zA-Z0-9_.+-]{1,64}$')
+  ip: ip()
+  description: str(max=255, required=False)
+  overridable: bool(required=False)
+  overrides: list(include("domains_objects_hosts_overrides"), required=False)
+
+domains_objects_hosts_overrides:
+  ip: ip()
+  description: str(max=255, required=False)
+  target: str()
+  target_type: enum("Device", "Domain")
+
+domains_objects_networks:
+  name: regex('^[a-zA-Z0-9_.+-]{1,64}$')
+  prefix: ip()
+  description: str(max=255, required=False)
+  overridable: bool(required=False)
+  overrides: list(include("domains_objects_networks_overrides"), required=False)
+
+domains_objects_networks_overrides:
+  prefix: ip()
+  description: str(max=255, required=False)
+  target: str()
+  target_type: enum("Device", "Domain")
+
+domains_objects_ranges:
+  name: regex('^[a-zA-Z0-9_.+-]{1,64}$')
+  ip_range: str()
+  description: str(max=255, required=False)
+  overridable: bool(required=False)
+  overrides: list(include("domains_objects_ranges_overrides"), required=False)
+
+domains_objects_ranges_overrides:
+  ip_range: str()
+  description: str(max=255, required=False)
+  target: str()
+  target_type: enum("Device", "Domain")
+
+domains_objects_fqdns:
+  name: regex('^[a-zA-Z0-9_.+-]{1,64}$')
+  fqdn: str()
+  dns_resolution: enum("IPV4_ONLY", "IPV6_ONLY", "IPV4_AND_IPV6", required=False)
+  description: str(max=255, required=False)
+  overridable: bool(required=False)
+  overrides: list(include("domains_objects_fqdns_overrides"), required=False)
+
+domains_objects_fqdns_overrides:
+  fqdn: str()
+  description: str(max=255, required=False)
+  target: str()
+  target_type: enum("Device", "Domain")
+
+domains_objects_sinkholes:
+  name: regex('^[a-zA-Z0-9_.+-]{1,64}$')
+  ipv4_address: ip(version=4)
+  ipv6_address: ip(version=6)
+  action: enum("MONITOR", "BLOCK", required=False)
+  log_connection_type: enum("SINKHOLE_CNC", "SINKHOLE_MALWARE", "SINKHOLE_PHISHING", "NONE", required=False)
+
+domains_objects_network_groups:
+  name: str(matches='^[A-Za-z0-9-_\.]+$')
+  description: str(max=255, required=False)
+  objects: list(str(ref='network'), required=False, unique=True)
+  literals: list(str(), required=False, unique=True)
+  overridable: bool(required=False)
+  overrides: list(include("domains_objects_network_groups_overrides"), required=False)
+
+domains_objects_network_groups_overrides:
+  objects: list(str(ref='network'), required=False, unique=True)
+  literals: list(str(), required=False, unique=True)
+  description: str(max=255, required=False)
+  target: str()
+  target_type: enum("Device", "Domain")
+
+domains_objects_ports:
+  name: regex('^[a-zA-Z0-9_.+-]{1,128}$')
+  protocol: enum("TCP", "UDP", "ESP", "ETHERIP", "AH")
+  port: any(int(min=1, max=65535), str(), required=False)
+  description: str(max=255, required=False)
+  overridable: bool(required=False)
+
+domains_objects_icmpv4s:
+  name: regex('^[a-zA-Z0-9_.+-]{1,128}$')
+  icmp_type: any(enum("Any"), int(min=0, max=41), required=False)
+  code: int(min=0, max=16, required=False)
+  description: str(max=255, required=False)
+  overridable: bool(required=False)
+
+domains_objects_icmpv6s:
+  name: regex('^[a-zA-Z0-9_.+-]{1,128}$')
+  icmp_type: any(enum("Any"), int(min=0, max=41), required=False)
+  code: int(min=0, max=255, required=False)
+  description: str(max=255, required=False)
+  overridable: bool(required=False)
+
+domains_objects_port_groups:
+  name: regex('^[a-zA-Z0-9_.+-]{1,128}$')
+  description: str(max=255, required=False)
+  objects: list(str(ref='service'), required=False, unique=True)
+  overridable: bool(required=False)
+
+domains_objects_dynamic_objects:
+  name: regex('^[a-zA-Z0-9_.+-]{1,128}$')
+  type: enum("IP", required=False)
+  mappings: list(ip(), max=20000, required=False, unique=True)
+  description: str(max=255, required=False)
+
+domains_objects_urls:
+  name: regex('^[a-zA-Z0-9_.+-]{1,128}$')
+  url: str()
+  description: str(max=255, required=False)
+  overridable: bool(required=False)
+
+domains_objects_url_groups:
+  name: regex('^[a-zA-Z0-9_.+-]{1,64}$')
+  description: str(max=255, required=False)
+  urls: list(str(ref='url'), required=False, unique=True)
+  literals: list(str(), required=False, unique=True)
+  overridable: bool(required=False)
+
+domains_objects_vlan_tags:
+  name: regex('^[a-zA-Z0-9_.+-]{1,64}$')
+  start_tag: int(min=0, max=65534)
+  end_tag: int(min=0, max=65534, required=False)
+  description: str(max=255, required=False)
+  overridable: bool(required=False)
+
+domains_objects_vlan_tag_groups:
+  name: regex('^[a-zA-Z0-9_.+-]{1,64}$')
+  description: str(max=255, required=False)
+  vlan_tags: list(str(ref='vlan_tag'), required=False, unique=True)
+  literals: list(include("domains_objects_vlan_tag_groups_literals"), required=False)
+  overridable: bool(required=False)
+
+domains_objects_vlan_tag_groups_literals:
+  start_tag: int(min=0, max=65534)
+  end_tag: int(min=0, max=65534, required=False)
+
+domains_objects_sgts:
+  name: regex('^[a-zA-Z0-9_.+-]{1,64}$')
+  tag: int(min=0, max=65534)
+  description: str(max=255, required=False)
+
+domains_objects_security_zones:
+  name: regex('^[a-zA-Z0-9_.+-]{1,64}$')
+  interface_type: enum("ROUTED", "ASA", "INLINE", "SWITCHED", "PASSIVE", required=False)
+
+domains_objects_interface_groups:
+  name: regex('^[a-zA-Z0-9_.+-]{1,64}$')
+  interface_type: enum("PASSIVE", "INLINE", "SWITCHED", "ROUTED", "MANAGEMENT", "LOOPBACK", required=False)
+
+domains_objects_resource_profiles:
+  name: str()
+  description: str(max=255, required=False)
+  number_of_cpus: int()
+
+domains_objects_as_paths:
+  name: int(min=1, max=500)
+  overridable: bool(required=False)
+  entries: list(include("domains_objects_as_path_entries"))
+
+domains_objects_as_path_entries:
+  action: enum("DENY", "PERMIT")
+  regular_expression: str()
+
+domains_objects_ipv4_prefix_lists:
+  name: str()
+  entries: list(include("domains_objects_ipv4_prefix_list_entries"))
+
+domains_objects_ipv4_prefix_list_entries:
+  action: enum("DENY", "PERMIT")
+  prefix: str()
+  min_prefix_length: int(min=0, max=32, required=False)
+  max_prefix_length: int(min=0, max=32, required=False)
+
+domains_objects_ipv6_prefix_lists:
+  name: str()
+  entries: list(include("domains_objects_ipv6_prefix_list_entries"))
+
+domains_objects_ipv6_prefix_list_entries:
+  action: enum("DENY", "PERMIT")
+  prefix: str()
+  min_prefix_length: int(min=0, max=128, required=False)
+  max_prefix_length: int(min=0, max=128, required=False)
+
+domains_objects_standard_community_lists:
+  name: str()
+  entries: list(include("domains_objects_standard_community_list_entries"), required=False)
+
+domains_objects_standard_community_list_entries:
+  action: enum("DENY", "PERMIT")
+  communities: list(str(), unique=True)
+  internet: bool(required=False)
+  no_advertise: bool(required=False)
+  no_export: bool(required=False)
+
+domains_objects_cipher_suite_lists:
+  name: str()
+  cipher_suites: list(str())
+
+domains_objects_distinguished_names:
+  name: str()
+  distinguished_name: str()
+
+domains_objects_sla_monitors:
+  name: str()
+  description: str(required=False)
+  sla_monitor_id: int(min=1, max=2147483647)
+  monitor_address: ip()
+  selected_interfaces: list(str(ref='interface_object'))
+  timeout: int(min=0, max=604800000, required=False)
+  frequency: int(min=1, max=604800, required=False)
+  threshold: int(min=0, max=2147483647, required=False)
+  data_size: int(min=0, max=16384, required=False)
+  tos: int(min=0, max=255, required=False)
+  number_of_packets: int(min=1, max=100, required=False)
+
+domains_objects_key_chains:
+  name: str()
+  description: str(required=False)
+  keys: list(include("domains_objects_key_chains_keys"))
+
+domains_objects_key_chains_keys:
+  id: int(min=0, max=255)
+  key: str()
+  accept_lifetime_start: str(required=False)
+  accept_lifetime_end_type: enum("INFINITE", "DURATION", "DATETIME", required=False)
+  accept_lifetime_end: str(required=False)
+  send_lifetime_start: str(required=False)
+  send_lifetime_end_type: enum("INFINITE", "DURATION", "DATETIME", required=False)
+  send_lifetime_end: str(required=False)
+
+domains_objects_mac_address_pools:
+  name: str()
+  description: str(required=False)
+  mac_address_range: str()
+  overridable: bool(required=False)
+
+domains_objects_expanded_community_lists:
+  name: str()
+  entries: list(include("domains_objects_expanded_community_list_entries"), required=False)
+
+domains_objects_expanded_community_list_entries:
+  action: enum("DENY", "PERMIT")
+  regular_expression: str()
+
+domains_objects_extended_community_lists:
+  name: str()
+  sub_type: enum("Expanded", "Standard")
+  entries: list(include("domains_objects_extended_community_list_entries"), required=False)
+
+domains_objects_extended_community_list_entries:
+  action: enum("DENY", "PERMIT")
+  route_target: str(required=False)
+  regular_expression: str(required=False)
+
+domains_objects_policy_lists:
+  name: str()
+  action: enum("DENY", "PERMIT")
+  interfaces: list(str(ref='interface_object'), required=False, unique=True)
+  interface_literals: list(str(), required=False, unique=True)
+  address_standard_access_lists: list(str(ref='access_list'), required=False, unique=True)
+  address_ipv4_prefix_lists: list(str(ref='ipv4_prefix_list'), required=False, unique=True)
+  next_hop_standard_access_lists: list(str(ref='access_list'), required=False, unique=True)
+  next_hop_ipv4_prefix_lists: list(str(ref='ipv4_prefix_list'), required=False, unique=True)
+  route_source_standard_access_lists: list(str(ref='access_list'), required=False, unique=True)
+  route_source_ipv4_prefix_lists: list(str(ref='ipv4_prefix_list'), required=False, unique=True)
+  as_paths: list(int(min=1, max=500, ref='as_path'), required=False, unique=True)
+  community_lists: list(str(ref='community_list'), required=False, unique=True)
+  match_community_exactly: bool(required=False)
+  metric: int(min=0, max=4294967295, required=False)
+  tag: int(min=0, max=4294967295, required=False)
+
+domains_objects_route_maps:
+  name: str()
+  overridable: bool(required=False)
+  entries: list(include("domains_objects_route_maps_entries"))
+
+domains_objects_route_maps_entries:
+  action: enum("DENY", "PERMIT")
+  id: any(str(), int(), required=False)
+  match: include("domains_objects_route_maps_entry_match", required=False)
+  set: include("domains_objects_route_maps_entry_set", required=False)
+
+domains_objects_route_maps_entry_match:
+  security_zones: list(str(ref='interface_object'), required=False, unique=True)
+  interface_literals: list(str(), required=False, unique=True)
+  ipv4_address_access_lists: list(str(ref='access_list'), required=False, unique=True)
+  ipv4_address_prefix_lists: list(str(ref='ipv4_prefix_list'), required=False, unique=True)
+  ipv4_next_hop_access_lists: list(str(ref='access_list'), required=False, unique=True)
+  ipv4_next_hop_prefix_lists: list(str(ref='ipv4_prefix_list'), required=False, unique=True)
+  ipv4_route_source_access_lists: list(str(ref='access_list'), required=False, unique=True)
+  ipv4_route_source_prefix_lists: list(str(ref='ipv4_prefix_list'), required=False, unique=True)
+  ipv6_address_extended_access_list: str(required=False, ref='access_list')
+  ipv6_address_prefix_list: str(required=False, ref='ipv6_prefix_list')
+  ipv6_next_hop_extended_access_list: str(required=False, ref='access_list')
+  ipv6_next_hop_prefix_list: str(required=False, ref='ipv6_prefix_list')
+  ipv6_route_source_extended_access_list: str(required=False, ref='access_list')
+  ipv6_route_source_prefix_list: str(required=False, ref='ipv6_prefix_list')
+  bgp_as_paths: list(int(min=1, max=500, ref='as_path'), required=False, unique=True)
+  bgp_community_lists: list(str(ref='community_list'), required=False, unique=True)
+  bgp_policy_lists: list(str(ref='policy_list'), required=False, unique=True)
+  route_metrics: list(int(min=0, max=4294967295), required=False)
+  tags: list(int(min=0, max=4294967295), required=False)
+  route_type_external_1: bool(required=False)
+  route_type_external_2: bool(required=False)
+  route_type_internal: bool(required=False)
+  route_type_local: bool(required=False)
+  route_type_nssa_external_1: bool(required=False)
+  route_type_nssa_external_2: bool(required=False)
+
+domains_objects_route_maps_entry_set:
+  metric_bandwidth: int(min=1, max=4294967295, required=False)
+  metric_type: enum("INTERNAL", "TYPE_1", "TYPE_2", required=False)
+  bgp_as_path_prepend: list(int(min=0, max=4294967295), required=False)
+  bgp_as_path_prepend_last_as: int(min=1, max=10, required=False)
+  bgp_as_path_convert_route_tag_into_as_path: bool(required=False)
+  bgp_community_none: bool(required=False)
+  bgp_community_specific_community: int(min=1, max=4294967295, required=False)
+  bgp_community_add_to_existing_communities: bool(required=False)
+  bgp_community_internet: bool(required=False)
+  bgp_community_no_advertise: bool(required=False)
+  bgp_community_no_export: bool(required=False)
+  bgp_community_route_targets: list(str(), required=False, unique=True)
+  bgp_community_add_to_existing_extended_communities: bool(required=False)
+  bgp_automatic_tag: bool(required=False)
+  bgp_local_preference: int(min=0, max=4294967295, required=False)
+  bgp_weight: int(min=0, max=65535, required=False)
+  bgp_origin: enum("LOCAL_IGP", "INCOMPLETE", required=False)
+  bgp_ipv4_next_hop: enum("USE_PEER_ADDRESS", "SPECIFIC_IP", required=False)
+  bgp_ipv4_next_hop_specific_ips: list(ip(), required=False, unique=True)
+  bgp_ipv4_prefix_list: str(required=False, ref='ipv4_prefix_list')
+  bgp_ipv6_next_hop: enum("USE_PEER_ADDRESS", "SPECIFIC_IP", required=False)
+  bgp_ipv6_next_hop_specific_ips: list(str(), required=False, unique=True)
+
+domains_objects_geolocations:
+  name: str()
+  continents: list(str(ref='geolocation'), required=False, unique=True)
+  countries: list(str(ref='geolocation'), required=False, unique=True)
+
+domains_objects_service_accesses:
+  name: str()
+  default_action: enum("DENY", "ALLOW")
+  rules: list(include("domains_objects_service_accesses_rules"), required=False)
+
+domains_objects_service_accesses_rules:
+  action: enum("DENY", "ALLOW")
+  id: int(min=1, max=20000)
+  geolocation_sources: list(str(ref='geolocation'), required=False, unique=True)
+
+domains_objects_ikev1_ipsec_proposals:
+  name: str()
+  description: str(max=255, required=False)
+  esp_encryption: enum("DES", "3DES", "ESP_NULL", "AES-128", "AES-192", "AES-256")
+  esp_hash: enum("SHA", "NONE", "MD5")
+
+domains_objects_ikev1_policies:
+  name: str()
+  description: str(max=255, required=False)
+  authentication_method: enum("Certificate", "Preshared Key")
+  dh_group: int(min=1, max=14)
+  encryption_algorithm: enum("DES", "3DES", "AES-128", "AES-192", "AES-256")
+  hash: enum("SHA", "MD5")
+  lifetime: int(min=120, max=2147483647)
+  priority: int(min=1, max=65535)
+
+domains_objects_ikev2_ipsec_proposals:
+  name: str()
+  description: str(max=255, required=False)
+  esp_encryptions: list(enum("DES", "3DES", "AES", "AES-192", "AES-256", "AES-GCM", "AES-GCM-192", "AES-GCM-256", "AES-GMAC", "AES-GMAC-192", "AES-GMAC-256", "NULL"), unique=True)
+  esp_hashes: list(enum("MD5", "NULL", "SHA-1", "SHA-256", "SHA-384", "SHA-512"), unique=True)
+
+domains_objects_ikev2_policies:
+  name: str()
+  description: str(max=255, required=False)
+  dh_groups: list(int(min=1, max=31))
+  encryption_algorithms: list(enum("DES", "3DES", "AES", "AES-192", "AES-256", "AES-GCM", "AES-GCM-192", "AES-GCM-256", "NULL"), unique=True)
+  integrity_algorithms: list(enum("SHA", "SHA-256", "SHA-384", "SHA-512", "MD5", "NULL"), unique=True)
+  lifetime: int(min=120, max=2147483647)
+  prf_algorithms: list(enum("SHA", "SHA-256", "SHA-384", "SHA-512", "MD5"), unique=True)
+  priority: int(min=1, max=65535)
+
+domains_objects_trusted_certificate_authorities:
+  name: str()
+  certificate: str(required=False)
+  certificate_file: str(required=False)
+
+domains_objects_internal_certificate_authorities:
+  name: str()
+  certificate: str(required=False)
+  certificate_file: str(required=False)
+  private_key: str(required=False)
+  private_key_file: str(required=False)
+  password: str(required=False)
+
+domains_objects_internal_certificates:
+  name: str()
+  certificate: str(required=False)
+  certificate_file: str(required=False)
+  private_key: str(required=False)
+  private_key_file: str(required=False)
+  password: str(required=False)
+
+domains_objects_external_certificates:
+  name: str()
+  certificate: str(required=False)
+  certificate_file: str(required=False)
+
+domains_objects_certificate_enrollments:
+  name: str()
+  description: str(max=255, required=False)
+  enrollment_type: enum("SCEP", "ACME", "EST", "MANUAL", "SELF_SIGNED_CERTFICATE", "PKCS12")
+  validation_usage_ipsec_client: bool(required=False)
+  validation_usage_ssl_client: bool(required=False)
+  validation_usage_ssl_server: bool(required=False)
+  skip_ca_flag_check: bool(required=False)
+  est: include("domains_objects_certificate_enrollments_est", required=False)
+  scep: include("domains_objects_certificate_enrollments_scep", required=False)
+  manual: include("domains_objects_certificate_enrollments_manual", required=False)
+  pkcs12: include("domains_objects_certificate_enrollments_pkcs12", required=False)
+  acme: include("domains_objects_certificate_enrollments_acme", required=False)
+  certificate_parameters: include("domains_objects_certificate_enrollments_certificate_parameters", required=False)
+  key: include("domains_objects_certificate_enrollments_key", required=False)
+  revocation: include("domains_objects_certificate_enrollments_revocation", required=False)
+
+domains_objects_certificate_enrollments_est:
+  enrollment_url: str(required=False)
+  username: str(required=False)
+  password: str(required=False)
+  fingerprint: str(required=False)
+  source_interface: str(required=False, ref='interface_object')
+  ignore_server_certificate_validation: bool(required=False)
+
+domains_objects_certificate_enrollments_scep:
+  enrollment_url: str(required=False)
+  challenge_password: str(required=False)
+  retry_period: int(min=1, max=60, required=False)
+  retry_count: int(min=1, max=100, required=False)
+  fingerprint: str(required=False)
+
+domains_objects_certificate_enrollments_manual:
+  ca_certificate: str(required=False)
+  ca_certificate_file: str(required=False)
+
+domains_objects_certificate_enrollments_pkcs12:
+  certificate: str(required=False)
+  certificate_file: str(required=False)
+  passphrase: str(required=False)
+
+domains_objects_certificate_enrollments_acme:
+  enrollment_url: str(required=False)
+  authentication_protocol: enum("HTTP01", required=False)
+  authentication_interface: str(required=False, ref='interface_object')
+  source_interface: str(required=False, ref='interface_object')
+  ca_only_certificate: str(required=False, ref='certificate_enrollment')
+  auto_enrollment: bool(required=False)
+  auto_enrollment_lifetime: int(min=10, max=99, required=False)
+  auto_enrollment_key_regeneration: bool(required=False)
+
+domains_objects_certificate_enrollments_certificate_parameters:
+  include_fqdn: enum("DEVICE_HOSTNAME", "NONE", "CUSTOM", "DEFAULT", required=False)
+  custom_fqdn: str(required=False)
+  alternate_fqdns: list(str(), required=False, unique=True)
+  include_device_ip: str(required=False)
+  common_name: str(required=False)
+  organizational_unit: str(required=False)
+  organization: str(required=False)
+  locality: str(required=False)
+  state: str(required=False)
+  country_code: str(required=False)
+  email: str(required=False)
+  include_device_serial_number: bool(required=False)
+
+domains_objects_certificate_enrollments_key:
+  name: str(required=False)
+  size: enum("CertKey_512", "CertKey_768", "CertKey_1024", "CertKey_2048", "CertKey_3072", "CertKey_4096", "CertKey_256", "CertKey_384", "CertKey_521", required=False)
+  type: enum("RSA", "ECDSA", "EdDSA", required=False)
+  ignore_ipsec_key_usage: bool(required=False)
+
+domains_objects_certificate_enrollments_revocation:
+  evaluation_priority: enum("CRL", "OCSP", "NONE", required=False)
+  consider_certificate_valid_if_revocation_information_not_reachable: bool(required=False)
+  crl_use_distribution_point_from_the_certificate: bool(required=False)
+  crl_static_urls: list(str(), required=False, unique=True)
+  ocsp_url: str(required=False)
+
+domains_objects_certificate_maps:
+  name: str()
+  rules: list(include("domains_objects_certificate_maps_rules"), required=False)
+
+domains_objects_certificate_maps_rules:
+  component: enum("WHOLE_FIELD", "COUNTRY", "COMMON_NAME", "DN_QUALIFIER", "EMAIL_ADDRESS", "GENERATIONAL_QUALIFIER", "GIVEN_NAME", "INITIALS", "LOCALITY", "NAME", "ORGANISATION", "ORGANISATIONAL_UNIT", "SERIAL_NUMBER", "SURNAME", "STATE_PROVINCE", "TITLE", "USER_ID", "UNSTRUCTURED_NAME", "IP_ADDRESS", "DOMAIN_COMPONENT")
+  field: enum("SUBJECT", "ALTERNATIVE_SUBJECT", "ISSUER", "EXTENDED_KEY_USAGE")
+  operator: enum("EQUALS", "CONTAINS", "DOES_NOT_EQUAL", "DOES_NOT_CONTAIN")
+  value: str()
+
+domains_objects_dns_server_groups:
+  name: str()
+  default_domain: str(required=False)
+  retries: int(min=0, max=10, required=False)
+  timeout: int(min=1, max=30, required=False)
+  dns_servers: list(ip(), required=False, unique=True)
+
+domains_objects_radius_server_groups:
+  name: str()
+  radius_servers: list(include("domains_objects_radius_server_groups_radius_servers"))
+  ad_realm: str(required=False, ref='ad_ldap_realm')
+  authorize_only: bool(required=False)
+  description: str(max=255, required=False)
+  dynamic_authorization_port: int(min=1024, max=65535, required=False)
+  group_accounting_mode: enum("SINGLE", "MULTIPLE", required=False)
+  interim_account_update_interval: int(min=1, max=120, required=False)
+  merge_downloadable_access_list_order: enum("MERGE_DACL_BEFORE_AV_PAIR_ACL", "MERGE_DACL_AFTER_AV_PAIR_ACL", required=False)
+  retry_interval: int(min=1, max=10, required=False)
+
+domains_objects_radius_server_groups_radius_servers:
+  hostname: str()
+  key: str()
+  accounting_port: int(min=1, max=65535, required=False)
+  authentication_port: int(min=1, max=65535, required=False)
+  interface: str(required=False, ref='interface_object')
+  message_authenticator: bool(required=False)
+  redirect_access_list: str(required=False, ref='access_list')
+  timeout: int(min=1, max=300, required=False)
+  use_routing_to_select_interface: bool(required=False)
+
+domains_objects_single_sign_on_servers:
+  name: str()
+  sso_url: str()
+  identity_provider_certificate: str(ref='certificate_enrollment')
+  identity_provider_entity_id_url: str()
+  base_url: str(required=False)
+  identity_provider_accessible_only_on_internal_network: bool(required=False)
+  logout_url: str(required=False)
+  request_identity_provider_reauthentication_at_each_login: bool(required=False)
+  request_signature_type: enum("NO_SIGNATURE", "RSA-SHA1", "RSA-SHA256", "RSA-SHA384", "RSA-SHA512", required=False)
+  request_timeout: int(min=1, max=7200, required=False)
+  service_provider_certificate: str(required=False, ref='certificate_enrollment')
+
+domains_objects_secure_client_images:
+  name: str()
+  path: str()
+  description: str(max=255, required=False)
+
+domains_objects_secure_client_profiles:
+  name: str()
+  path: str()
+  file_type: enum("ANYCONNECT_MANAGEMENT_VPN_PROFILE", "AMP_ENABLER", "FEEDBACK", "WEB_SECURITY", "ANYCONNECT_VPN_PROFILE", "UMBRELLA_ROAMING", "NETWORK_ACCESS_MANAGER", "ISE_POSTURE", "NETWORK_VISIBILITY")
+  description: str(max=255, required=False)
+
+domains_objects_secure_client_posture_packages:
+  name: str()
+  path: str()
+  description: str(max=255, required=False)
+
+domains_objects_secure_client_external_browser_packages:
+  name: str()
+  path: str()
+  description: str(max=255, required=False)
+
+domains_objects_secure_client_customizations:
+  name: str()
+  path: str()
+  customization_type: enum("LANGUAGE_LOCALIZATION", "IMAGE", "SCRIPT", "BINARY", "CUSTOMIZED_INSTALLER_TRANSFORM", "LOCALIZED_INSTALLER_TRANSFORM")
+  description: str(max=255, required=False)
+  language: str(required=False)
+  operating_system: enum("WINDOWS", "MAC", "LINUX", required=False)
+  script_type: enum("ON_CONNECT", "ON_DISCONNECT", required=False)
+
+domains_objects_secure_client_custom_attributes:
+  name: str()
+  attribute_type: enum("ALLOW_DEFER_UPDATE", "PER_APP_VPN", "DYNAMIC_SPLIT_TUNNELING", "USER_DEFINED_CUSTOM_ATTR")
+  defer_update_default_action: enum("DEFER", "UPDATE", required=False)
+  defer_update_minimum_secure_client_version: str(required=False)
+  defer_update_prompt_dismiss_timeout: int(min=1, max=300, required=False)
+  defer_update_prompt_type: enum("SHOW_UNTIL_USER_ACTION", "SHOW_UNTIL_TIMEOUT", "NO_PROMPT_AUTO_ACTION", required=False)
+  description: str(max=255, required=False)
+  dynamic_split_tunnel_excluded_domains: list(str(), required=False, unique=True)
+  dynamic_split_tunnel_included_domains: list(str(), required=False, unique=True)
+  per_app_vpn_value: str(required=False)
+  user_defined_attribute_name: str(required=False)
+  user_defined_attribute_value: str(required=False)
+
+domains_objects_group_policies:
+  name: str()
+  description: str(max=255, required=False)
+  general: include("domains_objects_group_policies_general", required=False)
+  secure_client: include("domains_objects_group_policies_secure_client", required=False)
+  advanced: include("domains_objects_group_policies_advanced", required=False)
+
+domains_objects_group_policies_general:
+  protocol_ssl: bool(required=False)
+  protocol_ipsec_ikev2: bool(required=False)
+  ipv4_address_pools: list(str(ref='ipv4_address_pool'), required=False, unique=True)
+  banner: str(required=False)
+  primary_dns_server: str(required=False, ref='network')
+  secondary_dns_server: str(required=False, ref='network')
+  primary_wins_server: str(required=False, ref='network')
+  secondary_wins_server: str(required=False, ref='network')
+  default_domain: str(required=False)
+  ipv4_dhcp_network_scope: str(required=False, ref='network')
+  ipv4_split_tunnel_policy: enum("TUNNEL_ALL", "TUNNEL_SPECIFIED", "EXCLUDE_SPECIFIED_OVER_TUNNEL", required=False)
+  ipv6_split_tunnel_policy: enum("TUNNEL_ALL", "TUNNEL_SPECIFIED", "EXCLUDE_SPECIFIED_OVER_TUNNEL", required=False)
+  split_tunnel_access_list: str(required=False, ref='access_list')
+  dns_request_split_tunnel_policy: enum("USE_SPLIT_TUNNEL_SETTING", "TUNNEL_ALL", "TUNNEL_SPECIFIED_DOMAINS", required=False)
+  dns_request_split_tunnel_domains: list(str(), max=10, required=False, unique=True)
+
+domains_objects_group_policies_secure_client:
+  profile: str(required=False, ref='secure_client_profile')
+  management_profile: str(required=False, ref='secure_client_profile')
+  modules: list(include("domains_objects_group_policies_secure_client_modules"), required=False)
+  ssl_compression: enum("DISABLED", "DEFLATE", "LZS", required=False)
+  dtls_compression: enum("DISABLED", "LZS", required=False)
+  mtu_size: int(min=576, max=1462, required=False)
+  ignore_df_bit: bool(required=False)
+  keep_alive_messages_interval: int(min=15, max=600, required=False)
+  gateway_dead_peer_detection_interval: int(min=5, max=3600, required=False)
+  client_dead_peer_detection_interval: int(min=5, max=3600, required=False)
+  client_bypass_protocol: bool(required=False)
+  ssl_rekey_method: enum("NEW_TUNNEL", "EXISTING_TUNNEL", required=False)
+  ssl_rekey_interval: int(min=4, max=10080, required=False)
+  client_firewall_private_network_rules_access_list: str(required=False, ref='access_list')
+  client_firewall_public_network_rules_access_list: str(required=False, ref='access_list')
+  custom_attributes: list(str(ref='secure_client_custom_attribute'), required=False, unique=True)
+
+domains_objects_group_policies_secure_client_modules:
+  type: enum("AMP_ENABLER", "FEEDBACK", "ISE_POSTURE", "NETWORK_ACCESS_MANAGER", "NETWORK_VISIBILITY", "UMBRELLA_ROAMING", "WEB_SECURITY", "START_BEFORE_LOGIN", "DART", required=False)
+  profile_name: str(required=False, ref='secure_client_profile')
+  download_module: bool(required=False)
+
+domains_objects_group_policies_advanced:
+  traffic_filter_access_list: str(required=False, ref='access_list')
+  restrict_vpn_to_vlan: int(min=1, max=4094, required=False)
+  access_hours_time_range: str(required=False, ref='time_range')
+  simultaneous_logins_per_user: int(min=0, max=2147483647, required=False)
+  maximum_connection_time: int(min=1, max=4473924, required=False)
+  maximum_connection_time_alert_interval: int(min=1, max=30, required=False)
+  idle_timeout: int(min=1, max=4473924, required=False)
+  idle_timeout_alert_interval: int(min=1, max=30, required=False)
+
+domains_objects_standard_access_lists:
+  name: regex('^[a-zA-Z0-9_.+-]{1,64}$')
+  entries: list(include("domains_objects_standard_access_list_entries"), required=False)
+
+domains_objects_standard_access_list_entries:
+  action: enum("DENY", "PERMIT")
+  objects: list(str(ref='network'), required=False, unique=True)
+  literals: list(str(), required=False, unique=True)
+
+domains_objects_extended_access_lists:
+  name: regex('^[a-zA-Z0-9_.+-]{1,64}$')
+  entries: list(include("domains_objects_extended_access_list_entries"))
+
+domains_objects_extended_access_list_entries:
+  action: enum("DENY", "PERMIT")
+  logging: enum("PER_ACCESS_LIST_ENTRY", "DEFAULT", "DISABLED", required=False)
+  log_level: enum("ALERT", "CRIT", "DEBUG", "EMERG", "ERR", "INFORMATIONAL", "NOTICE", "WARNING", required=False)
+  log_interval: int(min=1, max=600, required=False)
+  destination_network_literals: list(str(), required=False, unique=True)
+  destination_network_objects: list(str(ref='network'), required=False, unique=True)
+  destination_port_literals: list(include("domains_objects_extended_access_list_destination_port_literals"), required=False, unique='protocol,port,icmp_type,icmp_code')
+  destination_port_objects: list(str(ref='service'), required=False, unique=True)
+  source_network_literals: list(str(), required=False, unique=True)
+  source_network_objects: list(str(ref='network'), required=False, unique=True)
+  source_sgt_objects: list(str(ref='sgt'), required=False, unique=True)
+  source_port_literals: list(include("domains_objects_extended_access_list_source_port_literals"), required=False, unique='protocol,port')
+  source_port_objects: list(str(ref='service'), required=False, unique=True)
+
+domains_objects_extended_access_list_destination_port_literals:
+  port: any(str(), int(min=1, max=65535), required=False)
+  protocol: enum("ALL", "ICMP", "IGMP", "TCP", "UDP", "RDP", "GRE", "ESP", "AH")
+  icmp_type: any(enum("Any"), int(min=0, max=41), required=False)
+  icmp_code: int(min=0, max=16, required=False)
+
+domains_objects_extended_access_list_source_port_literals:
+  port: any(str(), int(min=1, max=65535), required=False)
+  protocol: enum("TCP", "UDP")
+
+domains_objects_time_ranges:
+  name: str(matches='^[A-Za-z0-9-_\.]+$')
+  description: str(max=255, required=False)
+  start_time: regex('^\d{4}-\d{2}-\d{2}T([01]?[0-9]|2[0-4]):([0-5][0-9])$', required=False)
+  end_time: regex('^\d{4}-\d{2}-\d{2}T([01]?[0-9]|2[0-4]):([0-5][0-9])$', required=False)
+  recurrences: list(include("domains_objects_time_range_reocurances"), required=False )
+
+domains_objects_time_range_reocurances:
+  recurrence_type: enum("DAILY_INTERVAL", "RANGE")
+  daily_days: list(enum("MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"), required=False)
+  daily_end_time: regex('^([01]?[0-9]|2[0-4]):([0-5][0-9])$', required=False)
+  daily_start_time: regex('^([01]?[0-9]|2[0-4]):([0-5][0-9])$', required=False)
+  range_end_day: enum("MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN", required=False)
+  range_end_time: regex('^([01]?[0-9]|2[0-4]):([0-5][0-9])$', required=False)
+  range_start_day: enum("MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN", required=False)
+  range_start_time: regex('^([01]?[0-9]|2[0-4]):([0-5][0-9])$', required=False)
+
+domains_objects_bfd_templates:
+  name: str(matches='^[A-Za-z0-9-_\.]+$')
+  hop_type: enum("SINGLE_HOP", "MULTI_HOP")
+  echo: bool(required=False)
+  interval_type: enum("MILLISECONDS", "MICROSECONDS", "NONE", required=False)
+  multiplier: int(min=3, max=50, required=False)
+  minimum_transmit: int(min=50, max=999000, required=False)
+  minimum_receive: int(min=50, max=999000, required=False)
+  authentication_type: enum("MD5", "METICULOUSMD5", "METICULOUSSHA1", "SHA1", "NONE", required=False)
+  authentication_password: str(min=1, max=24, required=False)
+  authentication_password_encryption: enum("UN_ENCRYPTED", "ENCRYPTED", "NONE", required=False)
+  authentication_key_id: int(min=0, max=255, required=False)
+
+domains_objects_ipv4_address_pools:
+  name: str(matches='^[A-Za-z0-9-_\.]+$')
+  description: str(max=255, required=False)
+  range: str()
+  netmask: ip()
+  overridable: bool(required=False)
+
+domains_objects_ipv6_address_pools:
+  name: str(matches='^[A-Za-z0-9-_\.]+$')
+  description: str(max=255, required=False)
+  start_address: str()
+  number_of_addresses: int()
+  overridable: bool(required=False)
+
+domains_objects_application_filters:
+  name: str()
+  applications: list(str(ref='application'), required=False, unique=True)
+  filters: list(include("domains_objects_application_filters_filters"), required=False)
+
+domains_objects_application_filters_filters:
+  business_relevances: list(str(ref='application_business_relevance'), required=False, unique=True)
+  categories: list(str(ref='application_category'), required=False, unique=True)
+  risks: list(str(ref='application_risk'), required=False, unique=True)
+  tags: list(str(ref='application_tag'), required=False, unique=True)
+  types: list(str(ref='application_type'), required=False, unique=True)
+
+domains_objects_tunnel_zones:
+  name: str()
+  description: str(max=255, required=False)
+
+domains_vpns:
+  site_to_site: list(include("domains_vpns_site_to_site"), required=False, primary_key='name')
+  remote_access: list(include("domains_vpns_remote_access"), required=False, primary_key='name', ref_name='remote_access_vpn')
+
+domains_vpns_site_to_site:
+  name: str()
+  network_topology: enum("POINT_TO_POINT", "HUB_AND_SPOKE", "FULL_MESH")
+  route_based: bool()
+  ikev1: bool(required=False)
+  ikev2: bool(required=False)
+  endpoints: list(include("domains_vpns_site_to_site_endpoints"), primary_key='name')
+  ike_settings: include("domains_vpns_site_to_site_ike_settings", required=False)
+  ipsec_settings: include("domains_vpns_site_to_site_ipsec_settings", required=False)
+  advanced_settings: include("domains_vpns_site_to_site_advanced_settings", required=False)
+
+domains_vpns_site_to_site_endpoints:
+  name: str()
+  peer_type: enum("PEER", "HUB", "SPOKE")
+  extranet_device: bool()
+  allow_incoming_ikev2_routes: bool(required=False)
+  backup_interface_logical_name: str(required=False)
+  backup_interface_public_ip_address: ip(required=False)
+  backup_local_identity_type: enum("ADDRESS", "AUTO", "EMAILID", "HOSTNAME", "KEYID", required=False)
+  backup_local_identity_string: str(required=False)
+  connection_type: enum("ORIGINATE_ONLY", "ANSWER_ONLY", "BIDIRECTIONAL", required=False)
+  extranet_dynamic_ip: bool(required=False)
+  extranet_ip_addresses: list(ip(), required=False)
+  interface_logical_name: str(required=False)
+  interface_ipv6_address: str(required=False)
+  interface_public_ip_address: ip(required=False)
+  local_identity_type: enum("ADDRESS", "AUTO", "EMAILID", "HOSTNAME", "KEYID", required=False)
+  local_identity_string: str(required=False)
+  nat_exemption: bool(required=False)
+  nat_exemption_inside_interface: str(required=False, ref='interface_object')
+  nat_traversal: bool(required=False)
+  override_remote_vpn_filter_access_list: str(required=False, ref='access_list')
+  protected_networks: list(str(ref='network'), required=False)
+  protected_networks_access_list: str(required=False, ref='access_list')
+  reverse_route_injection: bool(required=False)
+  send_virtual_tunnel_interface_ip_to_peer: bool(required=False)
+  vpn_filter_access_list: str(required=False, ref='access_list')
+
+domains_vpns_site_to_site_ike_settings:
+  ikev1_authentication_type: enum("MANUAL_PRE_SHARED_KEY", "AUTOMATIC_PRE_SHARED_KEY", "CERTIFICATE", required=False)
+  ikev1_automatic_pre_shared_key_length: int(min=1, max=127, required=False)
+  ikev1_certificate: str(required=False, ref='certificate_enrollment')
+  ikev1_manual_pre_shared_key: str(required=False)
+  ikev1_policies: list(str(ref='ikev1_policy'), required=False)
+  ikev2_authentication_type: enum("MANUAL_PRE_SHARED_KEY", "AUTOMATIC_PRE_SHARED_KEY", "CERTIFICATE", required=False)
+  ikev2_automatic_pre_shared_key_length: int(min=1, max=127, required=False)
+  ikev2_certificate: str(required=False, ref='certificate_enrollment')
+  ikev2_enforce_hex_based_pre_shared_key: bool(required=False)
+  ikev2_manual_pre_shared_key: str(required=False)
+  ikev2_policies: list(str(ref='ikev2_policy'), required=False)
+
+domains_vpns_site_to_site_ipsec_settings:
+  crypto_map_type: enum("STATIC", "DYNAMIC", required=False)
+  do_not_fragment_policy: enum("SET", "COPY", "CLEAR", "NONE", required=False)
+  ikev1_ipsec_proposals: list(str(ref='ikev1_ipsec_proposal'), required=False)
+  ikev2_ipsec_proposals: list(str(ref='ikev2_ipsec_proposal'), required=False)
+  ikev2_mode: enum("TUNNEL", "TRANSPORT_PREFERRED", "TRANSPORT_REQUIRED", required=False)
+  lifetime_duration: int(min=120, max=2147483647, required=False)
+  lifetime_size: int(min=10, max=2147483647, required=False)
+  perfect_forward_secrecy: bool(required=False)
+  perfect_forward_secrecy_modulus_group: int(min=1, max=31, required=False)
+  reverse_route_injection: bool(required=False)
+  security_association_strength_enforcement: bool(required=False)
+  tfc: bool(required=False)
+  tfc_burst_bytes: int(min=0, max=16, required=False)
+  tfc_payload_bytes: int(min=0, max=1024, required=False)
+  tfc_timeout: int(min=0, max=60, required=False)
+  validate_incoming_icmp_error_messages: bool(required=False)
+
+domains_vpns_site_to_site_advanced_settings:
+  ike_keepalive: enum("DISABLED", "ENABLED", "ENABLED_INFINITE", required=False)
+  ike_keepalive_threshold: int(min=10, max=3600, required=False)
+  ike_keepalive_retry_interval: int(min=1, max=10, required=False)
+  ike_identity_sent_to_peers: enum("IP_ADDRESS", "HOST_NAME", "AUTO_OR_DN", required=False)
+  ike_peer_identity_validation: enum("DO_NOT_CHECK", "REQUIRED", "IF_SUPPORTED_BY_CERT", required=False)
+  ike_aggressive_mode: bool(required=False)
+  ike_notification_on_tunnel_disconnect: bool(required=False)
+  ikev2_cookie_challenge: enum("CUSTOM", "ALWAYS", "NEVER", required=False)
+  ikev2_threshold_to_challenge_incoming_cookies: int(min=0, max=100, required=False)
+  ikev2_number_of_sas_allowed_in_negotiation: int(min=1, max=100, required=False)
+  ikev2_maximum_number_of_sas_allowed: int(required=False)
+  ipsec_fragmentation_before_encryption: bool(required=False)
+  ipsec_path_maximum_transmission_unit_aging_reset_interval: int(min=10, max=30, required=False)
+  spoke_to_spoke_connectivity_through_hub: bool(required=False)
+  nat_keepalive_message_traversal_interval: int(min=10, max=3600, required=False)
+  vpn_idle_timeout_value: int(min=1, max=35791394, required=False)
+  sgt_propagation_over_virtual_tunnel_interface: bool(required=False)
+  bypass_access_control_policy_for_decrypted_traffic: bool(required=False)
+  cert_use_certificate_map_configured_in_endpoint_to_determine_tunnel: bool(required=False)
+  cert_use_ou_to_determine_tunnel: bool(required=False)
+  cert_use_ike_identity_to_determine_tunnel: bool(required=False)
+  cert_use_peer_ip_address_to_determine_tunnel: bool(required=False)
+
+domains_vpns_remote_access:
+  name: str()
+  description: str(max=255, required=False)
+  protocol_ssl: bool(required=False)
+  protocol_ipsec_ikev2: bool(required=False)
+  local_realm: str(required=False, ref='local_realm')
+  access_interfaces: list(include("domains_vpns_remote_access_access_interfaces"), primary_key='name')
+  allow_users_to_select_connection_profile: bool(required=False)
+  web_access_port: int(min=1, max=65535, required=False)
+  dtls_port: int(min=1, max=65535, required=False)
+  ssl_global_identity_certificate: str(required=False, ref='certificate_enrollment')
+  ipsec_ikev2_identity_certificate: str(required=False, ref='certificate_enrollment')
+  service_access: str(required=False, ref='service_access')
+  bypass_access_control_policy_for_decrypted_traffic: bool(required=False)
+  secure_client_images: list(include("domains_vpns_remote_access_secure_client_images"), required=False, primary_key='name')
+  group_policies: list(str(ref='group_policy'), required=False)
+  ipsec_ikev2_policies: list(str(ref='ikev2_policy'), required=False)
+  secure_client_customizations: include("domains_vpns_remote_access_secure_client_customizations", required=False)
+  address_assignment_policy: include("domains_vpns_remote_access_address_assignment_policy", required=False)
+  certificate_map: include("domains_vpns_remote_access_certificate_map", required=False)
+  connection_profiles: list(include("domains_vpns_remote_access_connection_profiles"), required=False, primary_key='name', ref_name='ra_connection_profile')
+  ldap_attribute_maps: list(include("domains_vpns_remote_access_ldap_attribute_maps"), required=False)
+  load_balancing: include("domains_vpns_remote_access_load_balancing", required=False)
+  ipsec_crypto_maps: list(include("domains_vpns_remote_access_ipsec_crypto_maps"), required=False)
+  ipsec_ike_parameters: include("domains_vpns_remote_access_ipsec_ike_parameters", required=False)
+
+domains_vpns_remote_access_access_interfaces:
+  name: str(ref='interface_object')
+  protocol_ssl: bool(required=False)
+  protocol_ipsec_ikev2: bool(required=False)
+  protocol_ssl_dtls: bool(required=False)
+  interface_specific_certificate: str(required=False, ref='certificate_enrollment')
+
+domains_vpns_remote_access_secure_client_images:
+  name: str(ref='secure_client_image')
+  operating_system: enum("WINDOWS", "MAC", "LINUX")
+
+domains_vpns_remote_access_secure_client_customizations:
+  gui_and_text_messages: list(str(ref='secure_client_customization'), required=False)
+  icons_and_images: list(str(ref='secure_client_customization'), required=False)
+  scripts: list(str(ref='secure_client_customization'), required=False)
+  binaries: list(str(ref='secure_client_customization'), required=False)
+  custom_installer_transforms: list(str(ref='secure_client_customization'), required=False)
+  localized_installer_transforms: list(str(ref='secure_client_customization'), required=False)
+
+domains_vpns_remote_access_address_assignment_policy:
+  ipv4_use_authorization_server: bool(required=False)
+  ipv4_use_dhcp: bool(required=False)
+  ipv4_use_internal_address_pool: bool(required=False)
+  ipv4_internal_address_pool_reuse_interval: int(min=0, max=480, required=False)
+  ipv6_use_authorization_server: bool(required=False)
+  ipv6_use_internal_address_pool: bool(required=False)
+
+domains_vpns_remote_access_certificate_map:
+  use_alias_url: bool(required=False)
+  certificate_to_connection_profile_mappings: list(include("domains_vpns_remote_access_certificate_map_mappings"), required=False)
+
+domains_vpns_remote_access_certificate_map_mappings:
+  certificate_map: str(ref='certificate_map')
+  connection_profile: str(ref='ra_connection_profile')
+
+domains_vpns_remote_access_connection_profiles:
+  name: str()
+  group_policy: str(ref='group_policy')
+  ipv4_address_pools: list(str(ref='ipv4_address_pool'), required=False)
+  ipv6_address_pools: list(str(ref='ipv6_address_pool'), required=False)
+  dhcp_servers: list(str(ref='network'), required=False)
+  authentication_method: enum("AAA_ONLY", "SAML", "CLIENT_CERTIFICATE_ONLY", "AAA_AND_CLIENT_CERTIFICATE", "SAML_AND_CLIENT_CERTIFICATE")
+  multiple_certificate_authentication: bool(required=False)
+  primary_authentication: include("domains_vpns_remote_access_connection_profiles_primary_authentication")
+  secondary_authentication: include("domains_vpns_remote_access_connection_profiles_secondary_authentication", required=False)
+  saml_and_certificate_username_must_match: bool(required=False)
+  saml_use_external_browser: bool(required=False)
+  authorization_server: str(required=False)
+  allow_connection_only_if_user_exists_in_authorization_database: bool(required=False)
+  accounting_server: str(required=False, ref='radius_server_group')
+  strip_realm_from_username: bool(required=False)
+  strip_group_from_username: bool(required=False)
+  password_management_notify_user_on_password_expiry_day: bool(required=False)
+  password_management_advance_password_expiration_notification: int(min=1, max=180, required=False)
+  alias_names: list(include("domains_vpns_remote_access_connection_profiles_alias_names"), required=False, primary_key='name')
+  alias_urls: list(include("domains_vpns_remote_access_connection_profiles_alias_urls"), required=False)
+
+domains_vpns_remote_access_connection_profiles_primary_authentication:
+  server: any(enum("LOCAL"), str())
+  fallback_to_local: bool(required=False)
+  prefill_username_from_certificate_map_primary_field: enum("CN_COMMMON_NAME", "C_COUNTRY", "DNQ_DN_QUALIFIER", "EA_EMAIL_ADDRESS", "GENQ_GENERATIONAL_QUALIFIER", "GN_GIVEN_NAME", "I_INITIAL", "L_LOCALITY", "N_NAME", "O_ORGANISATION", "OU_ORGANISATIONAL_UNIT", "SER_SERIAL_NUMBER", "SN_SURNAME", "SP_STATE_PROVINCE", "T_TITLE", "UID_USER_ID", "UPN_USER_PRINCIPAL_NAME", "NONE", required=False)
+  prefill_username_from_certificate_map_secondary_field: enum("CN_COMMMON_NAME", "C_COUNTRY", "DNQ_DN_QUALIFIER", "EA_EMAIL_ADDRESS", "GENQ_GENERATIONAL_QUALIFIER", "GN_GIVEN_NAME", "I_INITIAL", "L_LOCALITY", "N_NAME", "O_ORGANISATION", "OU_ORGANISATIONAL_UNIT", "SER_SERIAL_NUMBER", "SN_SURNAME", "SP_STATE_PROVINCE", "T_TITLE", "UID_USER_ID", "UPN_USER_PRINCIPAL_NAME", "NONE", required=False)
+  prefill_username_from_certificate_map_entire_dn: bool(required=False)
+  hide_username_in_login_window: bool(required=False)
+
+domains_vpns_remote_access_connection_profiles_secondary_authentication:
+  server: any(enum("LOCAL"), str())
+  fallback_to_local: bool(required=False)
+  prompt_for_username: bool(required=False)
+  use_primary_authentication_username: bool(required=False)
+  use_secondary_authentication_username_for_reporting: bool(required=False)
+
+domains_vpns_remote_access_connection_profiles_alias_names:
+  name: str()
+  enabled: bool(required=False)
+
+domains_vpns_remote_access_connection_profiles_alias_urls:
+  url_object: str(ref='url')
+  enabled: bool(required=False)
+
+domains_vpns_remote_access_ldap_attribute_maps:
+  ad_ldap_realm: str(ref='ad_ldap_realm')
+  attribute_maps: list(include("domains_vpns_remote_access_ldap_attribute_mappings_attribute_maps"))
+
+domains_vpns_remote_access_ldap_attribute_mappings_attribute_maps:
+  ldap_attribute_name: str()
+  cisco_attribute_name: str()
+  value_maps: list(include("domains_vpns_remote_access_ldap_attribute_mappings_attribute_maps_value_maps"), required=False)
+
+domains_vpns_remote_access_ldap_attribute_mappings_attribute_maps_value_maps:
+  ldap_attribute_value: str()
+  cisco_attribute_value: str()
+
+domains_vpns_remote_access_load_balancing:
+  ipv4_group_address: ip()
+  ipv6_group_address: ip(required=False)
+  interface: str(ref='interface_object')
+  port: int(min=1, max=65535, required=False)
+  ipsec_encryption_key: str(min=4, max=16, required=False)
+  send_fqdn_to_peer_devices_instead_of_ip: bool(required=False)
+  ikev2_redirect_phase: enum("DURING_SA_AUTHENTICATION", "DURING_SA_INITIALIZATION", required=False)
+
+domains_vpns_remote_access_ipsec_crypto_maps:
+  interface: str(ref='interface_object')
+  ikev2_ipsec_proposals: list(str(ref='ikev2_ipsec_proposal'))
+  reverse_route_injection: bool(required=False)
+  client_services_port: int(min=1, max=65535, required=False)
+  perfect_forward_secrecy_modulus_group: enum("1", "2", "5", "14", "15", "16", "19", "20", "21", "24", "31", required=False)
+  lifetime_duration: int(min=120, max=2147483647, required=False)
+  lifetime_size: int(min=10, max=2147483647, required=False)
+  validate_incoming_icmp_error_messages: bool(required=False)
+  do_not_fragment_policy: enum("SET", "COPY", "CLEAR", "NONE", required=False)
+  tfc_burst_bytes: int(min=0, max=16, required=False)
+  tfc_payload_bytes: int(min=0, max=1024, required=False)
+  tfc_timeout: int(min=0, max=60, required=False)
+
+domains_vpns_remote_access_ipsec_ike_parameters:
+  ikev2_identity_sent_to_peer: enum("IP_ADDRESS", "HOST_NAME", "AUTO_OR_DN", required=False)
+  ikev2_notification_on_tunnel_disconnect: bool(required=False)
+  ikev2_do_not_reboot_until_all_sessions_are_terminated: bool(required=False)
+  ikev2_cookie_challenge: enum("CUSTOM", "ALWAYS", "NEVER", required=False)
+  ikev2_threshold_to_challenge_incoming_cookies: int(min=1, max=100, required=False)
+  ikev2_number_of_sas_allowed_in_negotiation: int(min=1, max=100, required=False)
+  ikev2_maximum_number_of_sas_allowed: int(required=False)
+  ipsec_path_maximum_transmission_unit_aging_reset_interval: int(min=10, max=30, required=False)
+  nat_keepalive_message_traversal_interval: int(min=10, max=3600, required=False)
+
+domains_integrations:
+  ad_ldap_realms: list(include("domains_integrations_ad_ldap_realms"), required=False, primary_key='name', ref_name='ad_ldap_realm')
+  local_realms: list(include("domains_integrations_local_realms"), required=False, primary_key='name', ref_name='local_realm')
+
+domains_integrations_ad_ldap_realms:
+  name: str()
+  realm_type: enum("AD", "LDAP")
+  base_dn: str()
+  group_dn: str()
+  directory_username: str()
+  directory_password: str()
+  directory_servers: list(include("domains_integrations_ad_ldap_realms_directory_servers"))
+  ad_join_password: str(required=False)
+  ad_join_username: str(required=False)
+  ad_primary_domain: str(required=False)
+  description: str(max=255, required=False)
+  enabled: bool(required=False)
+  excluded_groups: list(str(), required=False)
+  excluded_users: list(str(), required=False)
+  group_attribute: any(enum("uniqueMember", "member"), str(), required=False)
+  included_groups: list(str(), required=False)
+  included_users: list(str(), required=False)
+  timeout_captive_portal_users: int(min=0, max=35791394, required=False)
+  timeout_failed_captive_portal_users: int(min=0, max=35791394, required=False)
+  timeout_guest_captive_portal_users: int(min=0, max=35791394, required=False)
+  timeout_ise_and_passive_indentity_users: int(min=0, max=35791394, required=False)
+  timeout_terminal_server_agent_users: int(min=0, max=35791394, required=False)
+  update_hour: int(min=0, max=23, required=False)
+  update_interval: enum(1,2,3,4,6,8,12,24, required=False)
+
+domains_integrations_ad_ldap_realms_directory_servers:
+  hostname: str()
+  port: int(min=1, max=65535)
+  encryption_protocol: enum("NONE", "LDAPS", "STARTTLS")
+  ca_certificate: str(required=False, ref='trusted_certificate_authority')
+  interface_group: str(required=False, ref='interface_object')
+  use_routing_to_select_interface: bool(required=False)
+
+domains_integrations_local_realms:
+  name: str()
+  description: str(max=255, required=False)
+
+existing:
+  fmc: include("existing_fmc", required=False)
+
+existing_fmc:
+  domains: list(include("existing_domains"), required=False, primary_key='name', ref_scope='any')
+  smart_license: str(max=255, required=False)
+  name: str(required=False)
+
+existing_domains:
+  name: str()
+  devices: include("existing_domains_devices", required=False)
+  objects: include("existing_domains_objects", required=False)
+  policies: include("existing_domains_policies", required=False)
+  integrations: include("existing_domains_integrations", required=False)
+  vpns: include("existing_domains_vpns", required=False)
+
+existing_system:
+  smart_license: str(max=255, required=False)
+
+existing_domains_policies:
+  alerts: include("existing_domains_policies_alerts", required=False)
+  access_control_policies: list(include("existing_domains_policies_access_control_policies"), required=False, primary_key='name', ref_name='access_control_policy')
+  ftd_nat_policies: list(include("existing_domains_policies_ftd_nat_policies"), required=False, primary_key='name', ref_name='ftd_nat_policy')
+  intrusion_policies: list(include("existing_domains_policies_intrusion_policies"), required=False, primary_key='name', ref_name='intrusion_policy')
+  file_policies: list(include("existing_domains_policies_file_policies"), required=False, primary_key='name', ref_name='file_policy')
+  prefilter_policies: list(include("existing_domains_policies_prefilter_policies"), required=False, primary_key='name', ref_name='prefilter_policy')
+  network_analysis_policies: list(include("existing_domains_policies_network_analysis_policies"), required=False, primary_key='name')
+  health_policies: list(include("existing_domains_policies_health_policies"), required=False, primary_key='name', ref_name='health_policy')
+
+existing_domains_policies_alerts:
+  syslogs: list(include("existing_domains_policies_alerts_syslogs"), required=False, primary_key='name', ref_name='syslog_alert')
+  snmps: list(include("existing_domains_policies_alerts_snmps"), required=False, primary_key='name', ref_name='snmp_alert')
+
+existing_domains_policies_alerts_syslogs:
+  name: regex('^[a-zA-Z0-9_.+ -]{1,64}$')
+
+existing_domains_policies_alerts_snmps:
+  name: regex('^[a-zA-Z0-9_.+ -]{1,64}$')
+
+existing_domains_objects:
+  applications: list(include("existing_domains_objects_applications"), required=False, primary_key='name', ref_name='application')
+  url_categories: list(include("existing_domains_objects_url_categories"), required=False, primary_key='name')
+  application_filters: list(include("existing_domains_objects_application_filters"), required=False, primary_key='name', ref_name='application_filter')
+  application_filter_conditions: include("existing_domains_objects_application_filter_conditions", required=False)
+  hosts: list(include("existing_domains_objects_hosts"), required=False, primary_key='name', ref_name='network')
+  networks: list(include("existing_domains_objects_networks"), required=False, primary_key='name', ref_name='network')
+  ranges: list(include("existing_domains_objects_ranges"), required=False, primary_key='name', ref_name='network')
+  network_groups: list(include("existing_domains_objects_network_groups"), required=False, primary_key='name', ref_name='network')
+  urls: list(include("existing_domains_objects_urls"), required=False, primary_key='name', ref_name='url')
+  url_groups: list(include("existing_domains_objects_url_groups"), required=False, primary_key='name', ref_name='url')
+  ports: list(include("existing_domains_objects_ports"), required=False, primary_key='name', ref_name='service')
+  icmpv4s: list(include("existing_domains_objects_icmpv4s"), required=False, primary_key='name', ref_name='service')
+  icmpv6s: list(include("existing_domains_objects_icmpv6s"), required=False, primary_key='name', ref_name='service')
+  port_groups: list(include("existing_domains_objects_port_groups"), required=False, primary_key='name', ref_name='service')
+  fqdns: list(include("existing_domains_objects_fqdns"), required=False, primary_key='name', ref_name='network')
+  fqdn_groups: list(include("existing_domains_objects_fqdn_groups"), required=False, primary_key='name')
+  dynamic_objects: list(include("existing_domains_objects_dynamic_objects"), required=False, primary_key='name', ref_name='dynamic_object')
+  sgts: list(include("existing_domains_objects_sgts"), required=False, primary_key='name', ref_name='sgt')
+  security_zones: list(include("existing_domains_objects_security_zones"), required=False, primary_key='name', ref_name='interface_object')
+  standard_access_lists: list(include("existing_domains_objects_standard_access_lists"), required=False, primary_key='name', ref_name='access_list')
+  extended_access_lists: list(include("existing_domains_objects_extended_access_lists"), required=False, primary_key='name', ref_name='access_list')
+  variable_sets: list(include("existing_domains_objects_variable_sets"), required=False, primary_key='name', ref_name='variable_set')
+  bfd_templates: list(include("existing_domains_objects_bfd_templates"), required=False, primary_key='name', ref_name='bfd_template')
+  file_types: list(include("existing_domains_objects_file_types"), required=False, primary_key='name', ref_name='file_type')
+  file_categories: list(include("existing_domains_objects_file_categories"), required=False, primary_key='name', ref_name='file_category')
+  ipv4_address_pools: list(include("existing_domains_objects_ipv4_address_pools"), required=False, primary_key='name', ref_name='ipv4_address_pool')
+  ipv6_address_pools: list(include("existing_domains_objects_ipv6_address_pools"), required=False, primary_key='name', ref_name='ipv6_address_pool')
+  ise_sgts: list(include("existing_domains_objects_ise_sgts"), required=False, primary_key='name', ref_name='sgt')
+  endpoint_device_types: list(include("existing_domains_objects_endpoint_device_types"), required=False, primary_key='name', ref_name='endpoint_device_type')
+  tunnel_zones: list(include("existing_domains_objects_tunnel_zones"), required=False, primary_key='name', ref_name='tunnel_zone')
+  interface_groups: list(include("existing_domains_objects_interface_groups"), required=False, primary_key='name', ref_name='interface_object')
+  resource_profiles: list(include("existing_domains_objects_resource_profiles"), required=False, primary_key='name', ref_name='resource_profile')
+  as_paths: list(include("existing_domains_objects_as_paths"), required=False, primary_key='name', ref_name='as_path')
+  ipv4_prefix_lists: list(include("existing_domains_objects_ipv4_prefix_lists"), required=False, primary_key='name', ref_name='ipv4_prefix_list')
+  ipv6_prefix_lists: list(include("existing_domains_objects_ipv6_prefix_lists"), required=False, primary_key='name', ref_name='ipv6_prefix_list')
+  standard_community_lists: list(include("existing_domains_objects_standard_community_lists"), required=False, primary_key='name', ref_name='community_list')
+  expanded_community_lists: list(include("existing_domains_objects_expanded_community_lists"), required=False, primary_key='name', ref_name='community_list')
+  extended_community_lists: list(include("existing_domains_objects_extended_community_lists"), required=False, primary_key='name', ref_name='community_list')
+  policy_lists: list(include("existing_domains_objects_policy_lists"), required=False, primary_key='name', ref_name='policy_list')
+  route_maps: list(include("existing_domains_objects_route_maps"), required=False, primary_key='name', ref_name='route_map')
+  countries: list(include("existing_domains_objects_countries"), required=False, primary_key='name', ref_name='geolocation')
+  continents: list(include("existing_domains_objects_continents"), required=False, primary_key='name', ref_name='geolocation')
+  geolocations: list(include("existing_domains_objects_geolocations"), required=False, primary_key='name', ref_name='geolocation')
+  service_accesses: list(include("existing_domains_objects_service_accesses"), required=False, primary_key='name', ref_name='service_access')
+  ikev1_ipsec_proposals: list(include("existing_domains_objects_ikev1_ipsec_proposals"), required=False, primary_key='name', ref_name='ikev1_ipsec_proposal')
+  ikev1_policies: list(include("existing_domains_objects_ikev1_policies"), required=False, primary_key='name', ref_name='ikev1_policy')
+  ikev2_ipsec_proposals: list(include("existing_domains_objects_ikev2_ipsec_proposals"), required=False, primary_key='name', ref_name='ikev2_ipsec_proposal')
+  ikev2_policies: list(include("existing_domains_objects_ikev2_policies"), required=False, primary_key='name', ref_name='ikev2_policy')
+  trusted_certificate_authorities: list(include("existing_domains_objects_trusted_certificate_authorities"), required=False, primary_key='name', ref_name='trusted_certificate_authority')
+  internal_certificate_authorities: list(include("existing_domains_objects_internal_certificate_authorities"), required=False, primary_key='name')
+  internal_certificates: list(include("existing_domains_objects_internal_certificates"), required=False, primary_key='name')
+  external_certificates: list(include("existing_domains_objects_external_certificates"), required=False, primary_key='name')
+  certificate_maps: list(include("existing_domains_objects_certificate_maps"), required=False, primary_key='name', ref_name='certificate_map')
+  dns_server_groups: list(include("existing_domains_objects_dns_server_groups"), required=False, primary_key='name')
+  sinkholes: list(include("existing_domains_objects_sinkholes"), required=False, primary_key='name')
+  radius_server_groups: list(include("existing_domains_objects_radius_server_groups"), required=False, primary_key='name', ref_name='radius_server_group')
+  single_sign_on_servers: list(include("existing_domains_objects_single_sign_on_servers"), required=False, primary_key='name', ref_name='single_sign_on_server')
+  secure_client_images: list(include("existing_domains_objects_secure_client_images"), required=False, primary_key='name', ref_name='secure_client_image')
+  secure_client_profiles: list(include("existing_domains_objects_secure_client_profiles"), required=False, primary_key='name', ref_name='secure_client_profile')
+  secure_client_posture_packages: list(include("existing_domains_objects_secure_client_posture_packages"), required=False, primary_key='name')
+  secure_client_external_browser_packages: list(include("existing_domains_objects_secure_client_external_browser_packages"), required=False, primary_key='name')
+  secure_client_customizations: list(include("existing_domains_objects_secure_client_customizations"), required=False, primary_key='name', ref_name='secure_client_customization')
+  secure_client_custom_attributes: list(include("existing_domains_objects_secure_client_custom_attributes"), required=False, primary_key='name', ref_name='secure_client_custom_attribute')
+  group_policies: list(include("existing_domains_objects_group_policies"), required=False, primary_key='name', ref_name='group_policy')
+  key_chains: list(include("existing_domains_objects_key_chains"), required=False, primary_key='name', ref_name='key_chain')
+  mac_address_pools: list(include("existing_domains_objects_mac_address_pools"), required=False, primary_key='name')
+  time_ranges: list(include("existing_domains_objects_time_ranges"), required=False, primary_key='name', ref_name='time_range')
+  vlan_tags: list(include("existing_domains_objects_vlan_tags"), required=False, primary_key='name', ref_name='vlan_tag')
+  vlan_tag_groups: list(include("existing_domains_objects_vlan_tag_groups"), required=False, primary_key='name', ref_name='vlan_tag')
+  certificate_enrollments: list(include("existing_domains_objects_certificate_enrollments"), required=False, primary_key='name', ref_name='certificate_enrollment')
+  cipher_suite_lists: list(include("existing_domains_objects_cipher_suite_lists"), required=False, primary_key='name')
+  distinguished_names: list(include("existing_domains_objects_distinguished_names"), required=False, primary_key='name')
+  sla_monitors: list(include("existing_domains_objects_sla_monitors"), required=False, primary_key='name')
+
+existing_domains_devices:
+  devices: list(include("existing_domains_devices_devices"), required=False, primary_key='name', ref_name='device')
+  clusters: list(include("existing_domains_devices_clusters"), required=False, primary_key='name')
+  ha_pairs: list(include("existing_domains_devices_ha_pairs"), required=False, primary_key='name')
+  chassis: list(include("existing_domains_devices_chassis"), required=False, primary_key='name')
+  ftd_platform_settings: list(include("existing_domains_devices_ftd_platform_settings"), required=False, primary_key='name', ref_name='ftd_platform_settings')
+
+existing_domains_devices_clusters:
+  name: regex('^[a-zA-Z0-9_.+ -]{1,64}$')
+
+existing_domains_devices_ha_pairs:
+  name: regex('^[a-zA-Z0-9_.+ -]{1,64}$')
+
+existing_domains_devices_chassis:
+  name: regex('^[a-zA-Z0-9_.+ -]{1,64}$')
+  physical_interfaces: list(include("existing_domains_devices_chassis_physical_interfaces"), required=False, primary_key='name')
+  sub_interfaces: list(include("existing_domains_devices_chassis_sub_interfaces"), required=False, primary_key='name')
+  etherchannel_interfaces: list(include("existing_domains_devices_chassis_etherchannel_interfaces"), required=False, primary_key='name')
+
+existing_domains_devices_chassis_physical_interfaces:
+  name: str()
+
+existing_domains_devices_chassis_sub_interfaces:
+  name: str()
+
+existing_domains_devices_chassis_etherchannel_interfaces:
+  name: str()
+
+existing_domains_devices_ftd_platform_settings:
+  name: regex('^[a-zA-Z0-9_.+ -]{1,64}$')
+
+existing_domains_devices_devices:
+  name: regex('^[a-zA-Z0-9_.+ -]{1,64}$')
+  vrfs: list(include("existing_domains_devices_devices_vrfs"), required=False, primary_key='name')
+  bgp_general_settings: include("existing_domains_devices_devices_bgp_general_settings", required=False)
+
+existing_domains_devices_devices_bgp_general_settings:
+  as_number: regex('^[a-zA-Z0-9_.+ -]{1,64}$')
+
+existing_domains_devices_devices_vrfs:
+  name: regex('^[a-zA-Z0-9_.+ -]{1,64}$')
+  ipv4_static_routes: list(include("existing_domains_devices_devices_vrfs_ipv4_static_routes"), required=False, unique='name')
+  physical_interfaces: list(include("existing_domains_devices_devices_vrfs_physical_interfaces"), required=False, primary_key='name')
+  etherchannel_interfaces: list(include("existing_domains_devices_devices_vrfs_etherchannel_interfaces"), required=False, primary_key='name')
+  sub_interfaces: list(include("existing_domains_devices_devices_vrfs_sub_interfaces"), required=False, primary_key='name')
+  loopback_interfaces: list(include("existing_domains_devices_devices_vrfs_loopback_interfaces"), required=False, primary_key='name')
+  virtual_tunnel_interfaces: list(include("existing_domains_devices_devices_vrfs_virtual_tunnel_interfaces"), required=False, primary_key='name')
+
+existing_domains_devices_devices_vrfs_ipv4_static_routes:
+  name: regex('^[a-zA-Z0-9_.+-]{1,64}$', required=False)
+
+existing_domains_devices_devices_vrfs_physical_interfaces:
+  name: str()
+
+existing_domains_devices_devices_vrfs_etherchannel_interfaces:
+  name: str()
+
+existing_domains_devices_devices_vrfs_sub_interfaces:
+  name: str()
+
+existing_domains_devices_devices_vrfs_loopback_interfaces:
+  name: str()
+
+existing_domains_devices_devices_vrfs_virtual_tunnel_interfaces:
+  name: str()
+
+existing_domains_policies_access_control_policies:
+  name: regex('^[a-zA-Z0-9_ -]{1,64}$')
+
+existing_domains_policies_ftd_nat_policies:
+  name: regex('^[a-zA-Z0-9_ -]{1,64}$')
+
+existing_domains_policies_intrusion_policies:
+  name: str(min=1, max=50)
+
+existing_domains_policies_file_policies:
+  name: regex('^[a-zA-Z0-9_.+ -]{1,64}$')
+
+existing_domains_policies_prefilter_policies:
+  name: str(min=1, max=50)
+
+existing_domains_policies_network_analysis_policies:
+  name: str(min=1, max=50)
+
+existing_domains_policies_health_policies:
+  name: regex('^[a-zA-Z0-9_.+ -]{1,64}$')
+
+existing_domains_integrations:
+  ad_ldap_realms: list(include("existing_domains_integrations_ad_ldap_realms"), required=False, primary_key='name', ref_name='ad_ldap_realm')
+  local_realms: list(include("existing_domains_integrations_local_realms"), required=False, primary_key='name', ref_name='local_realm')
+
+existing_domains_integrations_ad_ldap_realms:
+  name: str()
+
+existing_domains_integrations_local_realms:
+  name: str()
+
+existing_domains_objects_applications:
+  name: str()
+
+existing_domains_objects_url_categories:
+  name: str()
+
+existing_domains_objects_application_filters:
+  name: str()
+
+existing_domains_objects_application_filter_conditions:
+  types: list(include("existing_domains_objects_application_filter_conditions_types"), required=False, primary_key='name', ref_name='application_type')
+  tags: list(include("existing_domains_objects_application_filter_conditions_tags"), required=False, primary_key='name', ref_name='application_tag')
+  risks: list(include("existing_domains_objects_application_filter_conditions_risks"), required=False, primary_key='name', ref_name='application_risk')
+  categories: list(include("existing_domains_objects_application_filter_conditions_categories"), required=False, primary_key='name', ref_name='application_category')
+  business_relevances: list(include("existing_domains_objects_application_filter_conditions_business_relevances"), required=False, primary_key='name', ref_name='application_business_relevance')
+
+existing_domains_objects_application_filter_conditions_types:
+  name: str()
+
+existing_domains_objects_application_filter_conditions_tags:
+  name: str()
+
+existing_domains_objects_application_filter_conditions_risks:
+  name: str()
+
+existing_domains_objects_application_filter_conditions_categories:
+  name: str()
+
+existing_domains_objects_application_filter_conditions_business_relevances:
+  name: str()
+
+existing_domains_objects_hosts:
+  name: regex('^[a-zA-Z0-9_.+-]{1,64}$')
+
+existing_domains_objects_networks:
+  name: regex('^[a-zA-Z0-9_.+-]{1,64}$')
+
+existing_domains_objects_ranges:
+  name: regex('^[a-zA-Z0-9_.+-]{1,64}$')
+
+existing_domains_objects_network_groups:
+  name: str(matches='^[A-Za-z0-9-_\.]+$')
+
+existing_domains_objects_sgts:
+  name: regex('^[a-zA-Z0-9_.+-]{1,64}$')
+
+existing_domains_objects_dynamic_objects:
+  name: regex('^[a-zA-Z0-9_.+-]{1,64}$')
+
+existing_domains_objects_icmpv4s:
+  name: regex('^[a-zA-Z0-9_.+-]{1,128}$')
+
+existing_domains_objects_icmpv6s:
+  name: regex('^[a-zA-Z0-9_.+-]{1,128}$')
+
+existing_domains_objects_ports:
+  name: regex('^[a-zA-Z0-9_.+-]{1,64}$')
+
+existing_domains_objects_port_groups:
+  name: regex('^[a-zA-Z0-9_.+-]{1,64}$')
+
+existing_domains_objects_security_zones:
+  name: regex('^[a-zA-Z0-9_.+-]{1,64}$')
+
+existing_domains_objects_interface_groups:
+  name: regex('^[a-zA-Z0-9_.+-]{1,64}$')
+
+existing_domains_objects_fqdns:
+  name: regex('^[a-zA-Z0-9_.+-]{1,64}$')
+
+existing_domains_objects_fqdn_groups:
+  name: regex('^[a-zA-Z0-9_.+-]{1,64}$')
+
+existing_domains_objects_urls:
+  name: regex('^[a-zA-Z0-9_.+-]{1,64}$')
+
+existing_domains_objects_url_groups:
+  name: regex('^[a-zA-Z0-9_.+-]{1,64}$')
+
+existing_domains_objects_standard_access_lists:
+  name: regex('^[a-zA-Z0-9_.+-]{1,64}$')
+
+existing_domains_objects_extended_access_lists:
+  name: regex('^[a-zA-Z0-9_.+-]{1,64}$')
+
+existing_domains_objects_variable_sets:
+  name: regex('^[a-zA-Z0-9_.+-]{1,64}$')
+
+existing_domains_objects_bfd_templates:
+  name: regex('^[a-zA-Z0-9_.+-]{1,64}$')
+
+existing_domains_objects_file_types:
+  name: str()
+
+existing_domains_objects_file_categories:
+  name: str()
+
+existing_domains_objects_ipv4_address_pools:
+  name: str()
+
+existing_domains_objects_ipv6_address_pools:
+  name: str()
+
+existing_domains_objects_ise_sgts:
+  name: str()
+
+existing_domains_objects_endpoint_device_types:
+  name: str()
+
+existing_domains_objects_tunnel_zones:
+  name: str()
+
+existing_domains_objects_resource_profiles:
+  name: str()
+
+existing_domains_objects_as_paths:
+  name: int(min=1, max=500)
+
+existing_domains_objects_ipv4_prefix_lists:
+  name: str()
+
+existing_domains_objects_ipv6_prefix_lists:
+  name: str()
+
+existing_domains_objects_standard_community_lists:
+  name: str()
+
+existing_domains_objects_expanded_community_lists:
+  name: str()
+
+existing_domains_objects_extended_community_lists:
+  name: str()
+
+existing_domains_objects_policy_lists:
+  name: str()
+
+existing_domains_objects_route_maps:
+  name: str()
+
+existing_domains_objects_countries:
+  name: str()
+
+existing_domains_objects_continents:
+  name: str()
+
+existing_domains_objects_geolocations:
+  name: str()
+
+existing_domains_objects_service_accesses:
+  name: str()
+
+existing_domains_objects_ikev1_ipsec_proposals:
+  name: str()
+
+existing_domains_objects_ikev1_policies:
+  name: str()
+
+existing_domains_objects_ikev2_ipsec_proposals:
+  name: str()
+
+existing_domains_objects_ikev2_policies:
+  name: str()
+
+existing_domains_objects_trusted_certificate_authorities:
+  name: str()
+
+existing_domains_objects_internal_certificate_authorities:
+  name: str()
+
+existing_domains_objects_internal_certificates:
+  name: str()
+
+existing_domains_objects_external_certificates:
+  name: str()
+
+existing_domains_objects_certificate_maps:
+  name: str()
+
+existing_domains_objects_dns_server_groups:
+  name: str()
+
+existing_domains_objects_sinkholes:
+  name: regex('^[a-zA-Z0-9_.+-]{1,64}$')
+
+existing_domains_objects_radius_server_groups:
+  name: str()
+
+existing_domains_objects_single_sign_on_servers:
+  name: str()
+
+existing_domains_objects_secure_client_images:
+  name: str()
+
+existing_domains_objects_secure_client_profiles:
+  name: str()
+
+existing_domains_objects_secure_client_posture_packages:
+  name: str()
+
+existing_domains_objects_secure_client_external_browser_packages:
+  name: str()
+
+existing_domains_objects_secure_client_customizations:
+  name: str()
+
+existing_domains_objects_secure_client_custom_attributes:
+  name: str()
+
+existing_domains_objects_group_policies:
+  name: str()
+
+existing_domains_objects_key_chains:
+  name: str()
+
+existing_domains_objects_mac_address_pools:
+  name: str()
+
+existing_domains_objects_time_ranges:
+  name: str()
+
+existing_domains_objects_vlan_tags:
+  name: str()
+
+existing_domains_objects_vlan_tag_groups:
+  name: str()
+
+existing_domains_objects_certificate_enrollments:
+  name: str()
+
+existing_domains_objects_cipher_suite_lists:
+  name: str()
+
+existing_domains_objects_distinguished_names:
+  name: str()
+
+existing_domains_objects_sla_monitors:
+  name: str()
+
+existing_domains_vpns:
+  site_to_site: list(include("existing_domains_vpns_site_to_site"), required=False, primary_key='name')
+  remote_access: list(include("existing_domains_vpns_remote_access"), required=False, primary_key='name', ref_name='remote_access_vpn')
+
+existing_domains_vpns_site_to_site:
+  name: str()
+
+existing_domains_vpns_remote_access:
+  name: str()
