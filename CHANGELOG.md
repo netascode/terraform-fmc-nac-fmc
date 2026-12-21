@@ -1,5 +1,6 @@
 ## Unreleased
 
+- (Enh) Add nac bundle
 - (Fix) Auto NAT rules resolved `translated_network` from the `original_network` value
 - (Fix) Manual NAT rules ignored `original_source_port` and used `translated_source_port` as the original source port
 
